@@ -5,10 +5,15 @@
 <title>윤성준 포트폴리오</title>
 <style>
   @page { size: A4; margin: 0; }
+  @font-face { font-family: "PT"; src: url("img/Pretendard-Regular.otf") format("opentype"); font-weight: 400; }
+  @font-face { font-family: "PT"; src: url("img/Pretendard-Medium.otf") format("opentype"); font-weight: 500; }
+  @font-face { font-family: "PT"; src: url("img/Pretendard-SemiBold.otf") format("opentype"); font-weight: 600; }
+  @font-face { font-family: "PT"; src: url("img/Pretendard-Bold.otf") format("opentype"); font-weight: 700; }
+  @font-face { font-family: "PT"; src: url("img/Pretendard-ExtraBold.otf") format("opentype"); font-weight: 800; }
   :root { --text:#1d1d1f; --sub:#6e6e73; --tile:#f5f5f7; --link:#0066cc; --line:#d2d2d7; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: #fff; }
-  body { font-family: -apple-system, "SF Pro Text", "Apple SD Gothic Neo", sans-serif; color: var(--text); font-size: 9.6pt; line-height: 1.6; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; -webkit-print-color-adjust: exact; print-color-adjust: exact; word-break: keep-all; }
+  body { font-family: Helvetica, Arial, "PT", sans-serif; color: var(--text); font-size: 9.6pt; line-height: 1.6; font-kerning: none; font-variant-ligatures: none; -webkit-font-smoothing: antialiased; -webkit-print-color-adjust: exact; print-color-adjust: exact; word-break: keep-all; }
   a { color: var(--link); text-decoration: none; }
   p { color: var(--sub); }
 
@@ -18,18 +23,18 @@
   .pn { position: absolute; right: 18mm; bottom: 9mm; font-size: 7.4pt; color: #a1a1a6; }
 
   .center { text-align: center; }
-  .product { font-size: 15pt; font-weight: 600; letter-spacing: -0.02em; }
-  .hl { font-family: -apple-system, "SF Pro Display", "Apple SD Gothic Neo", sans-serif; font-size: 30pt; font-weight: 700; letter-spacing: -0.035em; line-height: 1.12; margin-top: 2mm; }
+  .product { font-size: 15pt; font-weight: 600; }
+  .hl { font-family: Helvetica, Arial, "PT", sans-serif; font-size: 30pt; font-weight: 700; line-height: 1.14; margin-top: 2mm; }
   .lede { font-size: 11.2pt; line-height: 1.55; color: var(--sub); margin: 4mm auto 0; max-width: 140mm; }
   .links { margin-top: 3.5mm; font-size: 9.6pt; }
   .links a + a { margin-left: 5mm; }
 
-  h3 { font-size: 11.6pt; font-weight: 600; letter-spacing: -0.02em; line-height: 1.35; margin-bottom: 1.6mm; color: var(--text); }
+  h3 { font-size: 11.6pt; font-weight: 600; line-height: 1.35; margin-bottom: 1.6mm; color: var(--text); }
   .cols { display: grid; gap: 8mm 9mm; }
   .c2 { grid-template-columns: 1fr 1fr; } .c3 { grid-template-columns: repeat(3, 1fr); }
 
   .spec { display: grid; text-align: center; }
-  .spec b { display: block; font-family: -apple-system, "SF Pro Display", sans-serif; font-size: 25pt; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; color: var(--text); }
+  .spec b { display: block; font-family: Helvetica, Arial, "PT", sans-serif; font-size: 25pt; font-weight: 700; line-height: 1.12; color: var(--text); }
   .spec span { display: block; font-size: 8.4pt; color: var(--sub); margin-top: 1.4mm; line-height: 1.45; }
   .s4 { grid-template-columns: repeat(4, 1fr); } .s3 { grid-template-columns: repeat(3, 1fr); }
 
@@ -39,6 +44,8 @@
   .phone { width: 46mm; border-radius: 7.5mm; border: 1.3mm solid #1d1d1f; background: #1d1d1f; overflow: hidden; }
   .phone img { display: block; width: 100%; }
   .phone.big { width: 54mm; }
+  .phones4 { display: flex; justify-content: center; align-items: flex-end; gap: 4mm; }
+  .phones4 .phone { width: 39mm; border-radius: 6.2mm; border: 1.1mm solid #1d1d1f; }
 
   .tile { border-radius: 5mm; padding: 7mm 7mm 6mm; background: var(--tile); }
   .gray .tile { background: #fff; }
@@ -50,25 +57,25 @@
 </head>
 <body>
 
-<!-- 표지 -->
+<!-- 1. 표지 -->
 <section class="page center">
-  <p style="font-size:11pt;margin-top:8mm">프론트엔드 개발자 윤성준</p>
+  <p style="font-size:11pt;margin-top:8mm">프론트엔드 · 프로덕트 개발자 윤성준</p>
   <h1 class="hl" style="font-size:40pt;margin-top:4mm">만들고, 내보내고,<br />매일 고칩니다.</h1>
-  <p class="lede">회사에서는 AI 계약 앱 Cue의 화면을 만듭니다. 퇴근하고는 생물 분양 앱 브리디와 9개 언어 미디어 언니노트를 혼자 만들어 운영합니다. 5년 동안 웹, 앱, 서버를 오가며 일했습니다.</p>
+  <p class="lede">회사에서는 AI 계약 앱 Cue와 법률 에이전트를 만듭니다. 퇴근하고는 생물 커뮤니티 브리디와 9개 언어 미디어 언니노트를 혼자 만들어 운영하면서 매일 숫자를 보고 고칩니다.</p>
   <div class="phones" style="margin-top:15mm">
-    <div class="phone"><img src="img/bredy-m-life.png" alt="" /></div>
-    <div class="phone big"><img src="img/bredy-m-home.png" alt="브리디 홈" /></div>
-    <div class="phone"><img src="img/bredy-m-product.png" alt="" /></div>
+    <div class="phone"><img src="img/bredy-adoption-map.jpg" alt="유기동물 지도" /></div>
+    <div class="phone big"><img src="img/bredy-village-3d.jpg" alt="무지개마을 3D" /></div>
+    <div class="phone"><img src="img/bredy-ads-selfserve.jpg" alt="셀프서브 광고" /></div>
   </div>
   <p style="margin-top:12mm;font-size:9.4pt">ytw418@naver.com &nbsp;&nbsp; <a href="https://github.com/ytw418/about-me">github.com/ytw418/about-me</a></p>
   <div class="pn">1</div>
 </section>
 
-<!-- 브리디 1 -->
+<!-- 2. 브리디 기본 (분양·경매·커뮤니티) -->
 <section class="page gray center">
   <div class="product">브리디</div>
   <h2 class="hl">분양부터 경매까지,<br />혼자 다 만들었습니다.</h2>
-  <p class="lede">곤충, 파충류, 물고기를 키우는 사람들이 기록하고 분양하는 앱입니다. 기획과 디자인, 웹, 서버, iOS와 안드로이드 앱까지 직접 만들어 10월 20일 두 스토어에 냈습니다.</p>
+  <p class="lede">곤충, 파충류, 물고기, 강아지·고양이를 키우는 사람들이 기록하고 분양하는 앱입니다. 기획과 디자인, 웹, 서버, iOS와 안드로이드 앱까지 직접 만들어 두 스토어에 냈습니다.</p>
   <div class="links"><a href="https://bredy.app">bredy.app</a><a href="https://apps.apple.com/kr/app/id6822154153">App Store</a><a href="https://play.google.com/store/apps/details?id=app.bredy.mobile">Google Play</a></div>
   <div class="phones" style="margin-top:10mm">
     <div class="phone"><img src="img/bredy-m-products.png" alt="분양" /></div>
@@ -76,9 +83,9 @@
     <div class="phone"><img src="img/bredy-m-life.png" alt="반려생활" /></div>
   </div>
   <div class="spec s4" style="margin-top:11mm">
-    <div><b>121명</b><span>출시 주 가입<br />전주의 두 배</span></div>
-    <div><b>636명</b><span>출시 주 방문</span></div>
-    <div><b>668개</b><span>출시 주 채팅 메시지<br />전주 70개</span></div>
+    <div><b>590명</b><span>일 웹 방문 최고<br />이탈률 18%</span></div>
+    <div><b>145명</b><span>앱 DAU 최고<br />평소 70–107명대</span></div>
+    <div><b>33%</b><span>신규 D1 리텐션<br />코호트 최고</span></div>
     <div><b>100자리</b><span>창립 브리더<br />출시 나흘 전 마감</span></div>
   </div>
   <div class="cols c2" style="margin-top:11mm;text-align:left">
@@ -94,35 +101,67 @@
   <div class="pn">2</div>
 </section>
 
-<!-- 브리디 2 -->
+<!-- 3. 브리디 신규 킬러 기능 4종 자랑 -->
 <section class="page center">
-  <div class="product">브리디</div>
-  <h2 class="hl">화면 뒤도 직접 짰습니다.</h2>
-  <p class="lede">Next.js API와 Prisma, PostgreSQL로 회원, 분양, 경매, 채팅, 알림을 만들었습니다. 앱은 Expo로 만들고 웹과 같은 규칙 코드를 나눠 씁니다.</p>
-  <div class="shot" style="margin-top:10mm;border:1px solid var(--line)"><img src="img/bredy-d-home.png" alt="브리디 웹" /></div>
-  <div class="cols c2" style="margin-top:11mm;text-align:left">
-    <div>
-      <h3>유찰된 경매는 다음 회차로</h3>
-      <p>유찰된 경매를 새 글로 다시 올리면 조회와 관심 기록이 사라집니다. 같은 경매에 회차를 붙여 다시 열고 지난 입찰은 따로 보관합니다. 연락이 끊긴 낙찰자는 다음 회차에 입찰할 수 없습니다.</p>
+  <div class="product">브리디 · 직접 기획한 기능들</div>
+  <h2 class="hl">3D 마을, 유기동물 지도,<br />월드컵과 광고 시스템까지.</h2>
+  <p class="lede">사람들이 스스로 공유하고 찾아오게 만들 기능들과, 직접 돈을 벌 수 있는 광고 상품까지 기획해서 붙였습니다.</p>
+  <div class="phones4" style="margin-top:11mm">
+    <div class="phone"><img src="img/bredy-village-3d.jpg" alt="3D 무지개마을" /></div>
+    <div class="phone"><img src="img/bredy-adoption-map.jpg" alt="유기동물 지도" /></div>
+    <div class="phone"><img src="img/bredy-cute-worldcup.jpg" alt="강아지·고양이 월드컵" /></div>
+    <div class="phone"><img src="img/bredy-ads-selfserve.jpg" alt="셀프서브 광고" /></div>
+  </div>
+  <div class="cols c2" style="margin-top:12mm;text-align:left">
+    <div class="tile">
+      <h3>Three.js 3D 무지개마을</h3>
+      <p>반려동물과 산책하고 별이 된 아이를 추모하는 3D 마을입니다. 앱에서는 네이티브 3D 모듈을 깔지 않고 전체 화면 WebView로 띄워서, 앱 심사 없이 코드푸시만으로 바로 고쳐 내보냅니다.</p>
     </div>
-    <div>
-      <h3>필요한 부분만 새로 그리는 캐시</h3>
-      <p>상세 페이지는 ISR로 미리 만들어 두고, 글을 고치면 그 페이지만 다시 만듭니다. 좋아요나 경매 현재가처럼 자주 바뀌는 숫자는 브라우저에서 따로 그립니다. 목록 API는 CDN 캐시로 DB 호출을 줄였습니다.</p>
+    <div class="tile">
+      <h3>유기동물 · 실종 제보 지도</h3>
+      <p>국내와 대만 공립 보호소 공공데이터에 '봤어요·잃어버렸어요' 제보(200m 반경)를 한 지도에 합쳤습니다. 한국어 화면은 카카오맵, 해외 언어 화면은 구글맵으로 자동 전환됩니다.</p>
     </div>
-    <div>
-      <h3>다시 오게 만드는 알림</h3>
-      <p>동네 무료 분양, 토론 마감, 관심 분야 새 글, 답이 없는 질문을 서버에서 보냅니다. 한 사람이 하루에 받는 횟수와 밤 시간 발송은 서버에서 막습니다. 웹은 Web Push, 앱은 FCM입니다.</p>
+    <div class="tile">
+      <h3>강아지 · 고양이 월드컵</h3>
+      <p>두 아이 중 더 귀여운 쪽에 투표하고 실시간 순위를 겨루는 기능입니다. 내 아이 출전 카드를 공유하며 사람들이 자발적으로 들어오게 만들었습니다.</p>
     </div>
-    <div>
-      <h3>가볍고 덜 흔들리게</h3>
-      <p>안드로이드 앱은 R8을 켜서 DEX를 62.5MB에서 25.0MB로 줄였습니다. 홈의 하이드레이션 오류는 서버와 브라우저 HTML을 맞춰 하루 52건에서 11건이 됐습니다.</p>
+    <div class="tile">
+      <h3>고객이 직접 올리는 광고 시스템</h3>
+      <p>당근마켓처럼 광고주가 4단계(패키지 선택·실시간 미리보기·동네/종 선택·신청)로 직접 등록하고 실시간 노출·클릭 리포트를 받습니다. AdSense·쿠팡 자리를 자체 광고가 먼저 채웁니다.</p>
     </div>
   </div>
   <div class="pn">3</div>
 </section>
 
-<!-- 브리디 서버 -->
+<!-- 4. 브리디 웹·성능·자동화 -->
 <section class="page gray center">
+  <div class="product">브리디 · 성능과 운영 자동화</div>
+  <h2 class="hl">화면 뒤와 매일 도는 운영도<br />직접 짰습니다.</h2>
+  <p class="lede">혼자 운영해도 멈추지 않게 캐시와 앱 용량을 줄이고, 오류 확인부터 6개 계정 릴스 게시까지 자동화했습니다.</p>
+  <div class="shot" style="margin-top:9mm;border:1px solid var(--line)"><img src="img/bredy-d-home.png" alt="브리디 웹" /></div>
+  <div class="cols c2" style="margin-top:10mm;text-align:left">
+    <div>
+      <h3>오류 보고 자동 수정 루프</h3>
+      <p>매일 아침 PostHog와 Sentry에서 지표와 예외 로그를 브리핑받고, 코드 오류는 원인 진단부터 수정 초안 PR까지 자동으로 올라옵니다. iOS 인앱 오류(#418)도 이렇게 잡았습니다.</p>
+    </div>
+    <div>
+      <h3>6개 계정 SNS · 릴스 자동화</h3>
+      <p>스레드·인스타 계정 6개와 틱톡·유튜브 쇼츠·X 게시를 자동으로 돌립니다. 웹에서 안 되는 인스타 유행 음원은 안드로이드 에뮬레이터 앱을 직접 눌러 붙이고 예약합니다.</p>
+    </div>
+    <div>
+      <h3>필요한 부분만 새로 그리는 캐시</h3>
+      <p>상세 페이지는 ISR로 미리 만들어 두고 글을 고치면 그 페이지만 다시 만듭니다. 좋아요나 경매 현재가처럼 자주 바뀌는 숫자는 브라우저에서 따로 그리고, 목록 API는 CDN에 둡니다.</p>
+    </div>
+    <div>
+      <h3>가벼운 앱과 유찰 경매 재오픈</h3>
+      <p>안드로이드 앱은 R8을 켜서 DEX를 62.5MB에서 25.0MB로 줄였습니다. 유찰된 경매는 조회·관심이 날아가지 않게 같은 글의 다음 회차로 다시 열고 노쇼 낙찰자는 막습니다.</p>
+    </div>
+  </div>
+  <div class="pn">4</div>
+</section>
+
+<!-- 5. 브리디 서버 -->
+<section class="page center">
   <div class="product">브리디 서버</div>
   <h2 class="hl">API도 DB도<br />직접 설계했습니다.</h2>
   <p class="lede">웹과 iOS, 안드로이드 앱이 같은 API를 씁니다. 로그인부터 탈퇴, 정산, 운영 제재까지 서버 규칙으로 처리합니다.</p>
@@ -158,11 +197,11 @@
       <p>데이터를 지우거나 덮어쓰는 마이그레이션은 CI와 빌드에서 멈춥니다. 그래서 새 컬럼은 기본값만으로 동작하게 설계합니다. 운영 DB는 매일 자동으로 암호화 백업을 남깁니다.</p>
     </div>
   </div>
-  <div class="pn">4</div>
+  <div class="pn">5</div>
 </section>
 
-<!-- 언니노트 -->
-<section class="page center">
+<!-- 6. 언니노트 -->
+<section class="page gray center">
   <div class="product">언니노트</div>
   <h2 class="hl">기사는 매일<br />저절로 올라옵니다.</h2>
   <p class="lede">한국 연예, 뷰티, 여행 소식을 9개 언어로 내는 미디어입니다. 화제 수집부터 기사 작성, 사진, 발행까지 사람 손 없이 두 시간마다 돕니다. 웹과 iOS 앱을 혼자 만들었습니다.</p>
@@ -200,21 +239,21 @@
       <p>어느 날 방문자가 1,717명으로 튀었는데, 봇이 화면을 띄워 보고 간 것이었습니다. 브라우저 버전과 지역 정보로 봇을 걸러 보니 실제 사람은 12명이었고, 매일 지표에서 봇을 뺍니다.</p>
     </div>
   </div>
-  <div class="pn">5</div>
+  <div class="pn">6</div>
 </section>
 
-<!-- 지표 -->
-<section class="page gray center">
+<!-- 7. 지표 -->
+<section class="page center">
   <h2 class="hl" style="margin-top:4mm">숫자를 보고 고쳤습니다.</h2>
   <p class="lede">만들고 끝내지 않고, 나온 숫자를 보고 다음 할 일을 정했습니다.</p>
   <div class="cols c2" style="margin-top:11mm;text-align:left">
     <div class="tile">
-      <div class="spec" style="text-align:left"><b>11명 → 115명</b><span>브리디 웹 하루 방문, 닷새 만에</span></div>
-      <p style="margin-top:3mm">사이트맵 742쪽을 제출하고, 서버 HTML에 본문과 구조화 데이터를 넣어 검색엔진과 AI 검색이 읽게 했습니다. SNS 글도 매일 올렸습니다.</p>
+      <div class="spec" style="text-align:left"><b>11명 → 590명</b><span>브리디 일 웹 방문 · SEO/AEO 체류</span></div>
+      <p style="margin-top:3mm">서버 HTML·JSON-LD·사이트맵·llms.txt를 정비해 닷새 만에 115명, 최고 590명(주간 1,985명·이탈률 18%)까지 올랐고 네이버·구글 검색 유입자는 1인당 10–15페이지씩 봅니다.</p>
     </div>
     <div class="tile">
-      <div class="spec" style="text-align:left"><b>57명 → 121명</b><span>브리디 주간 가입, 출시 주</span></div>
-      <p style="margin-top:3mm">같은 주 앱 설치는 30건에서 150건, 채팅 메시지는 70개에서 668개가 됐습니다. 사람끼리 말이 오가기 시작했습니다.</p>
+      <div class="spec" style="text-align:left"><b>DAU 145 · D1 33%</b><span>앱 실행과 신규 리텐션</span></div>
+      <p style="margin-top:3mm">출시 주 가입이 2배(57→121명)·채팅이 70→668개로 늘었고, 앱 DAU 최고 145명(평소 70–107명대), 신규 D1 리텐션 최대 31–33%를 기록했습니다.</p>
     </div>
     <div class="tile">
       <div class="spec" style="text-align:left"><b>0% → 79%</b><span>Cue 가입 중 유입 채널이 보이는 비율</span></div>
@@ -222,32 +261,33 @@
     </div>
     <div class="tile">
       <div class="spec" style="text-align:left"><b>3.6배</b><span>Cue 월 가입, 8월에서 10월</span></div>
-      <p style="margin-top:3mm">같은 기간 주간 활성 사용자는 7배, 에이전트 주간 사용자는 80배가 됐습니다. 광고와 시즌 영향도 함께 있던 기간입니다.</p>
+      <p style="margin-top:3mm">같은 기간 주간 활성 사용자는 7배, 에이전트 주간 대화는 29배가 됐습니다. 매일 아침 이탈 구간과 가설을 뽑아 공유하며 함께 고친 기간입니다.</p>
     </div>
     <div class="tile">
-      <div class="spec" style="text-align:left"><b>21 대 3</b><span>틀려 있던 브리디 지표를 바로잡기</span></div>
-      <p style="margin-top:3mm">분양글 상세 이벤트는 21세션인데 페이지뷰는 3세션이었습니다. 페이지뷰 누락, 사용자 식별 0건 등 측정 결함 4개를 고치고 배포 시각 앞뒤로 나눠 봅니다.</p>
+      <div class="spec" style="text-align:left"><b>21 대 3</b><span>틀린 지표와 봇부터 걸러내기</span></div>
+      <p style="margin-top:3mm">분양글 상세 이벤트는 21세션인데 페이지뷰는 3세션이었습니다. 측정 결함 4건을 먼저 고쳤고, 페이스북 이탈 100%도 데이터센터를 확인해 봇으로 걸러 냈습니다.</p>
     </div>
     <div class="tile">
-      <div class="spec" style="text-align:left"><b>6.9만</b><span>브리디 스레드 조회, 최근 30일</span></div>
-      <p style="margin-top:3mm">인스타그램 조회는 2.5만, 프로필 방문은 1,748번이었습니다. 혼잣말처럼 쓴 글이 가장 많이 읽혔습니다.</p>
+      <div class="spec" style="text-align:left"><b>72명 → 0명</b><span>iOS 인앱에서만 깨지던 오류 잡기</span></div>
+      <p style="margin-top:3mm">PostHog 예외 로그에서 iOS Threads 인앱에서만 하이드레이션 오류(#418)가 나는 패턴을 찾았습니다. 전화번호 자동 링크를 꺼서 이후 0건으로 내려왔습니다.</p>
     </div>
   </div>
-  <div class="pn">6</div>
+  <div class="pn">7</div>
 </section>
 
-<!-- Vercel 비용 -->
-<section class="page center">
+<!-- 8. Vercel 비용 -->
+<section class="page gray center">
   <div class="product">브리디 · 언니노트</div>
   <h2 class="hl">요금 고지서부터<br />뜯어봤습니다.</h2>
-  <p class="lede">Vercel Pro로 옮긴 첫 달, 두 서비스 사용료가 124달러 나왔습니다. 무료로 쓰던 때와 서비스는 그대로인데 왜 이렇게 나왔는지 항목별로 나눠 보고, 쓰지 않아도 되는 비용부터 걷어냈습니다.</p>
-  <div class="spec s4" style="margin-top:12mm">
-    <div><b>124달러</b><span>Pro 첫 청구 기간 사용료</span></div>
+  <p class="lede">Vercel Pro로 옮긴 첫 청구 기간, 두 서비스 사용료가 128.49달러 나왔습니다. 항목별로 원인을 나눠 보고 쓰지 않아도 되는 비용부터 걷어냈습니다.</p>
+  <div class="links"><a href="https://github.com/ytw418/vercel-cost-diet">github.com/ytw418/vercel-cost-diet</a></div>
+  <div class="spec s4" style="margin-top:10mm">
+    <div><b>$128.49</b><span>Pro 첫 청구 기간 사용료</span></div>
     <div><b>2.75배</b><span>무료 때보다 늘어난 빌드 시간</span></div>
     <div><b>29배</b><span>무료 한도 대비 ISR 쓰기</span></div>
-    <div><b>약 80%</b><span>다음 달 예상 절감</span></div>
+    <div><b>$0.29/일</b><span>최적화 후 최근 3일 평균</span></div>
   </div>
-  <div class="cols c2" style="margin-top:12mm;text-align:left">
+  <div class="cols c2" style="margin-top:10mm;text-align:left">
     <div class="tile">
       <h3>미리보기 빌드 790번</h3>
       <p>작업 브랜치와 dev에 푸시할 때마다 미리보기 빌드가 돌아 25일 동안 790번, 33시간을 빌드했습니다. 이제 Vercel은 main만 빌드하고, 타입 검사는 머지 전에 로컬에서 돌립니다.</p>
@@ -262,49 +302,89 @@
     </div>
     <div class="tile">
       <h3>다시 튀지 않게</h3>
-      <p>안 쓰는 프로젝트 16개를 지우고 Fluid compute를 켰습니다. 지출 한도와 자동 일시정지를 걸고, Vercel·Supabase 비용은 매일 아침 Slack 브리핑으로 받습니다. 다음 달은 월 20달러 근처로 예상합니다.</p>
-    </div>
-  </div>
-  <div class="pn">7</div>
-</section>
-
-<!-- Cue -->
-<section class="page center">
-  <div class="product">Cue</div>
-  <h2 class="hl">계약서 일을 덜어 주는<br />AI 계약 앱.</h2>
-  <p class="lede">BHSN에서 Cue의 프론트엔드를 맡고 있습니다. SvelteKit 앱 안에 React로 만든 에이전트 화면을 마이크로 프론트엔드로 띄웁니다.</p>
-  <div class="links"><a href="https://one.allibee.ai">one.allibee.ai</a></div>
-  <div class="shot" style="margin-top:9mm;border:1px solid var(--line);height:88mm"><img src="img/cue-agent.png" alt="Cue 에이전트" /></div>
-  <div class="cols c3" style="margin-top:11mm;text-align:left">
-    <div>
-      <h3>두 제품의 가입을 하나로</h3>
-      <p>앨리비와 Cue는 가입이 따로였고, 돌아오면 토큰이 만료되거나 워크스페이스가 두 개 생겼습니다. 백엔드와 상의해 서버끼리 로그인을 처리하게 바꿨습니다. 프론트는 이제 한 곳만 봅니다.</p>
-    </div>
-    <div>
-      <h3>계약서 두 개 비교</h3>
-      <p>삼성SDS 요구로 시작했습니다. 형식이 다른 두 계약서를 OCR로 읽고 diff-match-patch로 차이를 찾아, 수정과 삭제와 추가를 표시합니다. 7주 만에 기본 기능이 됐습니다.</p>
-    </div>
-    <div>
-      <h3>광고가 가입으로 이어지는지</h3>
-      <p>가입 API에 유입값이 한 번도 넘어가지 않고 있었습니다. 주소에 유입값을 실어 가입까지 이어 가게 했고, 유입 채널이 보이는 가입이 0%에서 79%가 됐습니다.</p>
-    </div>
-    <div>
-      <h3>문서 저장소</h3>
-      <p>목록을 서버 정렬과 커서 기반 무한 스크롤로 다시 만들고 검색을 서버로 옮겼습니다. 검색어 강조는 텍스트 노드로 그려 XSS를 막았습니다.</p>
-    </div>
-    <div>
-      <h3>휴대폰에서 쓰는 에이전트</h3>
-      <p>대화, 내역, 캔버스를 모바일용으로 다시 짰습니다. 바텀시트는 내용 영역을 끌어도 닫히고, CDP로 실제 터치를 보내는 테스트로 확인합니다.</p>
-    </div>
-    <div>
-      <h3>3개 언어</h3>
-      <p>번역가가 구글 시트를 채우면 GitHub Action이 한국어, 영어, 일본어 파일을 만들어 올립니다. 번역 키 951개를 이 방식으로 옮겼습니다.</p>
+      <p>안 쓰는 프로젝트 16개를 지우고 Fluid compute와 지출 한도·자동 일시정지를 걸었습니다. 하루 사용액이 1달러 밑(최근 3일 평균 0.29달러)으로 내려왔고, 이 순서를 스킬로 공개했습니다.</p>
     </div>
   </div>
   <div class="pn">8</div>
 </section>
 
-<!-- 플링 -->
+<!-- 8-1. AI 에이전트 운영(AX) -->
+<section class="page center">
+  <div class="product">브리디 · AI 에이전트 운영</div>
+  <h2 class="hl">혼자지만,<br />에이전트 팀과 일합니다.</h2>
+  <p class="lede">에이전트에게 일을 시키는 데서 끝내지 않고, 지켜야 할 규칙과 반복 업무 절차, 매일 도는 일정까지 직접 설계했습니다.</p>
+  <div class="spec s4" style="margin-top:11mm">
+    <div><b>69</b><span>직접 만든<br />에이전트 스킬</span></div>
+    <div><b>1,077</b><span>머지한 PR<br />웹 804 · 앱 273</span></div>
+    <div><b>56</b><span>매일 도는<br />예약 자동화</span></div>
+    <div><b>271</b><span>운영 배포<br />웹 144 · 코드푸시 127</span></div>
+  </div>
+  <div class="cols c2" style="margin-top:12mm;text-align:left">
+    <div class="tile">
+      <h3>스킬 69개</h3>
+      <p>PR 루프, 기능 기획, 웹·앱 배포, 운영 DB 수정, 디자인 심사, SNS·카페 영업을 스킬로 만들어 "앱 배포해줘" 한 문장에 같은 품질이 나오게 했습니다. 공개 저장소에서 버전 관리합니다.</p>
+    </div>
+    <div class="tile">
+      <h3>사고를 막는 훅 10종</h3>
+      <p>지시 없는 운영 배포, DB를 비우는 명령, 슬랙 발송을 실행 직전에 막습니다. dev DB가 지워진 사고 뒤 DB 가드를 만들었고, 질문 하나가 주간 사용량 20%를 넘으면 멈춥니다.</p>
+    </div>
+    <div class="tile">
+      <h3>개발은 루프로</h3>
+      <p>개발, 독립 리뷰, 수정, e2e(Playwright·에뮬레이터)를 에이전트가 반복하고 저는 기획과 머지만 판단합니다. 9월 이후 3개월에만 PR 972개를 머지했습니다.</p>
+    </div>
+    <div class="tile">
+      <h3>영업과 마케팅도 일정으로</h3>
+      <p>네이버 카페 20곳 1:1 영업(하루 35명, 정지 기준을 실측해 한도 설정), 계정별 페르소나를 고정한 SNS 답글, 국내외 데이터 수집, 아침 브리핑과 비용 브리핑이 매일 돕니다.</p>
+    </div>
+    <div class="tile">
+      <h3>디자인은 심사를 거쳐</h3>
+      <p>새 화면은 당근·토스·네이버·인스타 실제 캡처와 나란히 놓고 별도 심사 에이전트가 블라인드로 판정해 최대 3번 고칩니다. 반려인 페르소나 18명 리뷰도 돌립니다.</p>
+    </div>
+    <div class="tile">
+      <h3>장비까지 운영</h3>
+      <p>에이전트 동시 빌드로 맥이 꺼진 원인(node 19개, 약 32GB)을 커널 패닉 로그로 찾아 힙 제한과 메모리 감시, 무거운 작업은 하나씩이라는 규칙으로 막았습니다.</p>
+    </div>
+  </div>
+  <div class="pn">9</div>
+</section>
+
+<!-- 9. Cue -->
+<section class="page center">
+  <div class="product">Cue · 앨리비</div>
+  <h2 class="hl">계약서 일을 덜어 주는<br />AI 계약 앱.</h2>
+  <p class="lede">BHSN에서 Turborepo 모노레포(SvelteKit)와 React MFE 에이전트 화면을 만들고, 일정이 급할 때는 Kotlin·Spring 백엔드와 어드민까지 직접 고쳐서 끝냅니다.</p>
+  <div class="links"><a href="https://one.allibee.ai">one.allibee.ai</a></div>
+  <div class="shot" style="margin-top:9mm;border:1px solid var(--line);height:86mm"><img src="img/cue-agent.png" alt="Cue 에이전트" /></div>
+  <div class="cols c3" style="margin-top:10mm;text-align:left">
+    <div>
+      <h3>모노레포와 MFE</h3>
+      <p>SvelteKit 앱 두 개와 React 에이전트 화면의 경계·게스트 모드 분기를 정리하고, Figma 토큰 65개와 공통 패키지를 묶었습니다.</p>
+    </div>
+    <div>
+      <h3>에이전트 화면과 출처</h3>
+      <p>계약서 문장을 드래그해 바로 묻는 Drag & Ask와 법령·판례 출처 미리보기를 만들고, 모바일 바텀시트는 실제 터치 테스트로 확인합니다.</p>
+    </div>
+    <div>
+      <h3>삼성SDS 계약서 비교</h3>
+      <p>법무시스템 프로젝트에 참여해 서버 OCR을 거친 두 계약서를 diff-match-patch로 비교하는 화면을 만들었고, 이후 기본 기능이 됐습니다.</p>
+    </div>
+    <div>
+      <h3>백엔드·어드민까지 직접</h3>
+      <p>표준 계약서 템플릿 출시 때 Kotlin·Spring 백엔드(API·마이그레이션·테스트 PR 4건)부터 어드민, Cue 화면까지 직접 연결했습니다.</p>
+    </div>
+    <div>
+      <h3>두 제품의 가입을 하나로</h3>
+      <p>따로 놀던 앨리비와 Cue 로그인을 서버끼리 처리하는 방식으로 합치고, 도메인을 넘어갈 때 사라지던 광고 유입값도 0%에서 79%로 살렸습니다.</p>
+    </div>
+    <div>
+      <h3>3개 언어 자동화</h3>
+      <p>번역가가 구글 시트를 채우면 GitHub Actions가 한국어, 영어, 일본어 파일을 만들어 올립니다. 번역 키 950여 개를 이 방식으로 옮겼습니다.</p>
+    </div>
+  </div>
+  <div class="pn">10</div>
+</section>
+
+<!-- 10. 플링 -->
 <section class="page dark center">
   <div class="product" style="color:#f5f5f7">플링</div>
   <h2 class="hl" style="color:#f5f5f7">듣는 이야기와<br />읽는 이야기를 한 곳에.</h2>
@@ -312,11 +392,10 @@
   <div class="links"><a href="https://app.plingcast.com" style="color:#2997ff">app.plingcast.com</a><a href="https://github.com/vercel/next.js/issues/49844" style="color:#2997ff">Next.js 이슈 #49844</a></div>
   <div class="shot" style="margin-top:10mm"><img src="img/pling-web.png" alt="플링" /></div>
   <p style="color:#a1a1a6;margin:8mm auto 0;max-width:130mm">작업하다 Next.js 자체 버그를 만나 재현 코드와 함께 이슈로 올렸고, 다음 버전에서 고쳐졌습니다.</p>
-
-  <div class="pn" style="color:#6e6e73">9</div>
+  <div class="pn" style="color:#6e6e73">10</div>
 </section>
 
-<!-- 핀포인트 -->
+<!-- 11. 핀포인트 -->
 <section class="page center">
   <div class="product">핀포인트</div>
   <h2 class="hl">빌딩 운영에 필요한<br />거의 모든 화면.</h2>
@@ -330,13 +409,13 @@
     <div class="tile"><h3>결제와 빌링</h3><p>결제와 청구, 정산으로 이어지는 빌링 화면을 맡았습니다.</p></div>
   </div>
   <div class="tile" style="margin-top:9mm;text-align:left">
-    <h3>쌓인 고객 문의를 읽어 주는 기능</h3>
-    <p>고객 문의 데이터를 LLM으로 분석해, 어떤 문의가 많이 들어오는지 운영자가 바로 보게 했습니다. 2023년, 서비스에 LLM을 막 붙이기 시작하던 때였습니다.</p>
+    <h3>쌓인 고객 문의를 읽어 주는 기능과 구조 정리</h3>
+    <p>고객 문의 최대 500건을 OpenAI API로 분류해 PDF 리포트로 뽑게 했고, 페이지마다 흩어진 모달 통합(Recoil)과 TanStack Query 단계적 도입으로 중복 API 호출을 없앴습니다.</p>
   </div>
-  <div class="pn">10</div>
+  <div class="pn">12</div>
 </section>
 
-<!-- 기술 -->
+<!-- 12. 기술 -->
 <section class="page gray">
   <div class="center">
     <h2 class="hl">이렇게 만듭니다.</h2>
@@ -345,15 +424,15 @@
   <div class="cols c2" style="margin-top:12mm">
     <div class="tile">
       <h3>배포</h3>
-      <p>웹은 main만 Vercel이 빌드하고(작업 브랜치 빌드는 비용 때문에 껐습니다), 운영 릴리스 PR은 CI 품질 검사를 통과해야 머지됩니다. 데이터를 덮어쓰는 마이그레이션은 CI가 빌드를 멈춥니다. 앱은 JS만 바뀌면 EAS Update로 바로 내고, 네이티브가 바뀌면 fingerprint로 알아채 스토어 빌드를 만듭니다. 스토어 제출과 출시 노트도 API로 합니다.</p>
+      <p>웹은 main만 Vercel이 빌드하고, 운영 릴리스 PR은 CI 품질 검사를 통과해야 머지됩니다. 데이터를 덮어쓰는 마이그레이션은 CI가 빌드를 멈춥니다. 앱은 JS만 바뀌면 EAS Update로 바로 내고, 네이티브가 바뀌면 fingerprint로 알아채 스토어 빌드를 만듭니다.</p>
     </div>
     <div class="tile">
       <h3>캐싱과 Vercel</h3>
       <p>ISR과 on-demand revalidate로 바뀐 페이지만 다시 만듭니다. 목록 API는 s-maxage와 stale-while-revalidate로 CDN에 둡니다. 알림 발송은 Vercel Cron으로 돌리고, 환경변수는 프리뷰와 운영을 나눠 둡니다.</p>
     </div>
     <div class="tile">
-      <h3>테스트</h3>
-      <p>Playwright로 로그인, 채팅 보내기와 읽음, 관심 등록 흐름을 브라우저에서 확인합니다. 모바일 바텀시트는 CDP로 실제 터치를 보내 끌어서 닫히는지 봅니다. 웹과 앱이 같이 쓰는 규칙 코드는 같은 Jest 케이스로 양쪽을 검사하고, 화면이 바뀐 PR에는 캡처가 자동으로 붙습니다.</p>
+      <h3>테스트와 배포 확인</h3>
+      <p>Playwright로 로그인, 채팅, 관심 등록을 확인하고 모바일 바텀시트는 CDP로 실제 터치를 보내 닫히는지 봅니다. 프리뷰 배포가 실제 커밋을 반영했는지 SHA로 확인하고 화면 캡처도 자동으로 붙습니다.</p>
     </div>
     <div class="tile">
       <h3>서버 상태</h3>
@@ -361,22 +440,22 @@
     </div>
     <div class="tile">
       <h3>다국어</h3>
-      <p>Cue는 구글 시트에서 번역 파일까지 자동으로 이어지고, 언니노트는 9개 언어를 언어별 주소로 냅니다. 브리디 앱은 i18next로 나라와 언어를 나눠 둘 준비를 마쳤습니다.</p>
+      <p>Cue는 구글 시트에서 번역 파일까지 자동으로 이어지고, 언니노트는 9개 언어를 언어별 주소로 냅니다. 브리디는 화면 언어로 피드와 분양글 나라 버전을 나눴습니다.</p>
     </div>
     <div class="tile">
-      <h3>웹뷰와 복잡한 화면</h3>
-      <p>웹뷰 하이브리드 앱을 만들고 postMessage로 웹과 네이티브가 주고받게 했습니다. 컬럼 너비를 끌어서 바꾸는 테이블처럼 손이 많이 가는 관리 화면도 만듭니다. 반복되는 배포와 PR 정리는 스크립트로 만들어 공개해 두었습니다.</p>
+      <h3>AI 하네스와 토큰 절약</h3>
+      <p>프록시와 세션 로그(jsonl)로 모델 서버에 실제로 무엇이 실려 가는지 확인해 안 쓰는 도구 스키마를 걷어냈습니다. 사내 문서는 관계도(onto.py)로 필요한 것만 뽑아 넣고, 버그 재현 실험으로 '실응답 확인' 규칙을 세워 토큰 비용을 줄였습니다.</p>
     </div>
   </div>
   <div class="tile stack" style="margin-top:9mm">
-    <p><span class="k">화면</span>&nbsp;&nbsp; React, Next.js, TypeScript, SvelteKit, React Native(Expo), Tailwind</p>
-    <p style="margin-top:1.4mm"><span class="k">서버</span>&nbsp;&nbsp; Next.js API, Prisma, PostgreSQL, Supabase</p>
-    <p style="margin-top:1.4mm"><span class="k">운영</span>&nbsp;&nbsp; Vercel, GitHub Actions, EAS, Sentry, PostHog, GTM</p>
+    <p><span class="k">화면</span>&nbsp;&nbsp; React, Next.js, SvelteKit, React Native(Expo), Three.js, Turborepo, TypeScript, Tailwind</p>
+    <p style="margin-top:1.4mm"><span class="k">서버 · AI</span>&nbsp;&nbsp; Next.js API, Prisma, PostgreSQL, Kotlin·Spring(API 기여), Python(자동화), Claude Code, Codex</p>
+    <p style="margin-top:1.4mm"><span class="k">운영 · QA</span>&nbsp;&nbsp; PostHog, Sentry, Playwright, Vercel, GitHub Actions, EAS</p>
   </div>
-  <div class="pn">11</div>
+  <div class="pn">13</div>
 </section>
 
-<!-- 경력 -->
+<!-- 13. 경력 요약 -->
 <section class="page center">
   <h2 class="hl" style="margin-top:20mm">지나온 곳.</h2>
   <div style="max-width:130mm;margin:14mm auto 0">
@@ -387,13 +466,13 @@
       <div><h3>올맵</h3><p>웹과 하이브리드 앱</p></div><p>2021</p>
     </div>
     <div class="tile row" style="margin-top:6mm">
-      <div><h3>브리디</h3><p>혼자 만든 생물 분양 앱, iOS와 안드로이드 출시</p></div><p>2025.09부터</p>
-      <div><h3>언니노트</h3><p>혼자 만든 9개 언어 미디어</p></div><p>2025.10부터</p>
+      <div><h3>브리디</h3><p>혼자 만든 생물 분양 앱, iOS와 안드로이드 출시</p></div><p>2026.10 출시</p>
+      <div><h3>언니노트</h3><p>혼자 만든 9개 언어 미디어</p></div><p>2026.10 출시</p>
     </div>
   </div>
   <p style="margin-top:22mm;font-size:12pt;color:var(--text)">같이 일하고 싶으시면 연락 주세요.</p>
   <p style="margin-top:2mm;font-size:11pt"><a href="mailto:ytw418@naver.com">ytw418@naver.com</a></p>
-  <div class="pn">12</div>
+  <div class="pn">14</div>
 </section>
 
 </body>
