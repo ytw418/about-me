@@ -47,16 +47,14 @@ AI 에이전트에게 "조심해"라고 말로 정한 규칙은 금방 잊힙니
 
 ## 기술
 
-| 영역 | 기술 |
-| :--- | :--- |
-| **프론트엔드** | TypeScript, React, Next.js(App Router), SvelteKit, TanStack Query, SWR, GraphQL(Apollo Client), Recoil, Tailwind CSS |
-| **모노레포 · 디자인 시스템** | Turborepo(여러 앱이 공통 패키지를 같이 쓰는 구조, React 마이크로 프론트엔드 결합), Storybook |
-| **모바일** | React Native(Expo), WebView 브리지, FCM 푸시, 딥링크, EAS Update(코드푸시) |
-| **백엔드 · DB** | Next.js API Routes, Supabase(PostgreSQL), Prisma, Kotlin·Spring Boot, OAuth 2.0·JWT |
-| **테스트** | Vitest, Playwright(E2E) |
-| **분석 · 모니터링** | PostHog, GA4, GTM, Amplitude, Sentry |
-| **인프라 · 배포** | Vercel, Cloudflare Images·Stream, AWS S3, GitHub Actions |
-| **AI 개발 도구** | Claude Code, Codex (스킬·훅으로 규칙을 고정한 에이전트 워크플로우) |
+- 프론트엔드: TypeScript, React, Next.js(App Router), SvelteKit, TanStack Query, SWR, GraphQL(Apollo Client), Recoil, Tailwind CSS
+- 모노레포 · 디자인 시스템: Turborepo, Storybook, React 마이크로 프론트엔드
+- 모바일: React Native(Expo), WebView 브리지, FCM 푸시, 딥링크, EAS Update
+- 백엔드 · DB: Next.js API Routes, Supabase(PostgreSQL), Prisma, Kotlin · Spring Boot, OAuth 2.0 · JWT
+- 테스트: Vitest, Playwright
+- 분석 · 모니터링: PostHog, GA4, GTM, Amplitude, Sentry
+- 인프라 · 배포: Vercel, Cloudflare Images · Stream, AWS S3, GitHub Actions
+- AI 개발 도구: Claude Code, Codex
 
 <br>
 
