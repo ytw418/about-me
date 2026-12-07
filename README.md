@@ -14,6 +14,7 @@
 - 현재 리걸테크 회사 **BHSN**에서 기업용 계약 관리 SaaS **앨리비(Allibee)** 와 AI 계약 서비스 **Cue**의 프론트엔드를 개발하고 있습니다. 일정이 막히면 백엔드 API(Kotlin·Spring Boot)도 직접 만듭니다.
 - 만들기 전에 "사용자가 이걸 왜 써야 하지?"를 먼저 묻습니다. 사용자에게 가치가 전달되는지 확인하고, 그 가치가 서비스를 계속 운영할 수 있는 비즈니스로 이어지는지까지 함께 봅니다.
 - 같은 일을 두 번 하게 되면 자동화를 먼저 생각합니다. AI 에이전트가 안전하게 일하도록 규칙을 훅·CI로 강제하는 **하네스 엔지니어링**에 관심이 많고, 만든 스킬과 규칙을 회사 동료들에게 직접 퍼뜨립니다.
+- 한 사람이 **웹·Android·iOS 앱·관리자(어드민)·다국어**를 한 번에 개발하고 운영합니다. 브리디는 Next.js·Vercel·Supabase(PostgreSQL) 위에서 웹과 API를 만들고, 같은 API로 Expo 앱(iOS·Android)과 관리자 화면 24개 메뉴, 4개 언어(한·영·일·중 번체)를 함께 냅니다.
 - 경험한 도메인: 콘텐츠 플랫폼·CMS(오디오·웹소설), 빌딩 관리 B2B SaaS(상품·예약·결제), 계약 관리·법률 AI, 반려생물 커뮤니티(웹·iOS·Android)
 
 <br>
@@ -38,7 +39,7 @@ AI 에이전트에게 "조심해"라고 말로 정한 규칙은 금방 잊힙니
 | **프론트엔드** | TypeScript, React, Next.js(App Router), SvelteKit, TanStack Query, SWR, GraphQL(Apollo Client), Recoil, Tailwind CSS |
 | **모노레포 · 디자인 시스템** | Turborepo(여러 앱이 공통 패키지를 같이 쓰는 구조, React 마이크로 프론트엔드 결합), Storybook |
 | **모바일** | React Native(Expo), WebView 브리지, FCM 푸시, 딥링크, EAS Update(코드푸시) |
-| **백엔드 · DB** | Next.js API Routes, PostgreSQL, Prisma, Kotlin·Spring Boot, OAuth 2.0·JWT |
+| **백엔드 · DB** | Next.js API Routes, Supabase(PostgreSQL), Prisma, Kotlin·Spring Boot, OAuth 2.0·JWT |
 | **테스트** | Vitest, Playwright(E2E) |
 | **분석 · 모니터링** | PostHog, GA4, GTM, Amplitude, Sentry |
 | **인프라 · 배포** | Vercel, Cloudflare Images·Stream, AWS S3, GitHub Actions |
@@ -149,10 +150,11 @@ AI 에이전트에게 "조심해"라고 말로 정한 규칙은 금방 잊힙니
   </tr>
 </table>
 
-`Next.js(App Router) · TypeScript · React Native(Expo) · PostgreSQL · Prisma · Firebase · Cloudflare Images·Stream · PostHog · Sentry · Playwright · Vercel`
+`Next.js(App Router) · TypeScript · React Native(Expo) · Supabase(PostgreSQL) · Prisma · Firebase · Cloudflare Images·Stream · PostHog · Sentry · Playwright · Vercel`
 
 - **출시와 성장**: 출시 전 '창립 브리더' 100자리에 번호 뱃지(`No.001`)를 붙여 모집했고, 출시 나흘 전에 마감됐습니다. 일 방문자는 11명에서 **최대 590명**, 앱 DAU는 **145명(다음 날 재방문율 33%)** 까지 늘었습니다.
 - **숫자로 문제 찾기**: 홈에 온 사람 중 글을 연 비율이 28%, 반응(좋아요·댓글)한 비율이 8%였고, 동물 사진이 홈 맨 아래에 있었습니다. 인기글·사진을 위로 올리는 개편을 하면서 목표(28→40%, 8→15%)와 "분양·경매 진입은 10% 넘게 줄지 않는다"는 기준을 먼저 정했습니다. 그 전에 이벤트 수와 페이지뷰가 맞지 않는 계측 오류 4건부터 고쳤습니다.
+- **웹 · 앱 · 어드민 · 다국어를 한 번에**: 기능 하나를 만들 때 웹, iOS·Android 앱, 관리자 화면을 같은 API로 함께 냅니다. 관리자 화면에는 회원·게시글·분양·경매·신고·푸시·배너·광고 등 24개 메뉴가 있고, 문구는 한·영·일·중(번체) 4개 언어로 관리하며 CI에서 번역 누락을 검사합니다.
 - **앱**: Expo로 iOS·Android 앱을 출시했습니다. 카카오·구글·애플 로그인(서버에서 토큰 검증 후 자체 JWT 발급), 실시간 1:1 채팅, FCM 푸시, 딥링크, WebView 브리지를 만들었습니다. 네이티브 코드가 바뀌었는지 자동으로 판별해 코드푸시와 스토어 빌드를 나눠 배포하고, Android 앱 코드 크기를 **62.5MB → 25.0MB**로 줄였습니다.
 - **백엔드 · DB**: API 100개 이상과 PostgreSQL·Prisma 스키마(모델 121개, 마이그레이션 136회)를 직접 설계했습니다. 개발 DB와 운영 DB를 나누고, 운영 DB는 매일 자동 백업하며 조회는 읽기 전용 계정으로만 합니다.
 - **렌더링 · 캐싱 · SEO**: 상세 페이지는 미리 만들어 두고 글이 수정될 때만 다시 만들며(ISR), 댓글·좋아요·현재가처럼 자주 바뀌는 부분만 브라우저에서 받습니다. 목록 API에는 CDN 캐시를 걸고, 하이드레이션 오류를 하루 52건에서 11건으로 줄였습니다.
