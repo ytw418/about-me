@@ -1,6 +1,10 @@
 # 윤성준
 
-안녕하세요, 5년차 프론트엔드 겸 풀스택 개발자 윤성준입니다. 요즘은 그냥 **프로덕트 개발자**라고 소개합니다.  
+안녕하세요, 5년차 **풀스택 프로덕트 엔지니어** 윤성준입니다.  
+기획부터 디자인, 마케팅까지 풀 사이클로 개발해 드립니다.  
+
+해결하려고 하는 게 무엇인지, 본질은 무엇인지, 어떻게 효율적으로 할지 고민합니다.
+
 회사(**BHSN**)에서는 기업용 계약 관리 SaaS **앨리비(Allibee)**, AI 계약 서비스 **Cue**, **AI 법률 에이전트**를 만들고 있고, 퇴근하고는 생물 분양 플랫폼 **브리디**를 혼자 기획부터 앱 출시까지 해서 운영하고 있습니다.
 
 📄 **[포트폴리오 PDF 보기 (화면 쇼케이스)](pdf-portfolio/%EC%9C%A4%EC%84%B1%EC%A4%80_%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4.pdf)** · [PDF 다운로드](https://github.com/ytw418/about-me/raw/main/pdf-portfolio/%EC%9C%A4%EC%84%B1%EC%A4%80_%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4.pdf) · [원티드 이력서](https://social.wanted.co.kr//community/profile/8xuyY3Btrdg33yd7Fbbfkt?utm_source=wanted&utm_medium=share) · [bredy.app](https://bredy.app) · `ytw418@naver.com`
@@ -9,7 +13,6 @@
 
 ## 소개 · 일하는 스타일
 
-만들기 전에 **이게 진짜 본질인지, 핵심이 뭔지**부터 생각합니다.  
 사용자 입장에서 "내가 이걸 왜 써야 되지? 나 같으면 쓸까?"를 먼저 묻고, 그다음 이걸 어떻게 매출로 만들지 고민합니다.  
 같은 일을 두 번 하게 되면 자동화부터 생각합니다. 일이라서가 아니라 원래 그렇게 생겨 먹었습니다.
 
