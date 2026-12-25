@@ -54,6 +54,7 @@
   .row { display: grid; grid-template-columns: 1fr auto; row-gap: 5mm; column-gap: 8mm; padding: 9mm; text-align: left; }
   .row h3 { margin: 0; }
   .dk h3 { color: #f5f5f7; } .dk p { color: #a1a1a6; }
+  .code { margin: 5mm auto 0; padding: 5mm 7mm; border-radius: 4mm; background: #1d1d1f; color: #a1a1a6; font: 9.6pt/1.65 Menlo, Consolas, "DejaVu Sans Mono", "PT", monospace; text-align: left; } .code b { color: #ffb27a; } .code i { font-style: normal; color: #a1a1a6; }
 </style>
 </head>
 <body>
@@ -139,71 +140,53 @@
   <div class="pn">3</div>
 </section>
 
-<!-- 4. 브리디 장애와 비용 -->
+<!-- 브리디 DB 문장 -->
 <section class="page gray center">
-  <div class="product">브리디 · 장애와 비용</div>
-  <h2 class="hl">글을 고칠 때마다<br />DB 연결이 묶였습니다.</h2>
-  <p class="lede">어느 날 요청이 줄줄이 실패했습니다. 원인은 빠르게 하려고 넣어 둔 캐시였습니다.</p>
-  <div class="shot" style="margin-top:8mm"><img src="img/diagram-bredy.png" alt="브리디 캐시 구조" /></div>
+  <div class="product">브리디 · DB</div>
+  <h2 class="hl">조회 한 번에<br />네 문장이 나가고 있었습니다.</h2>
+  <p class="lede">Supabase 전송량이 무료 한도의 두 배까지 나왔습니다. 30분 동안 DB에 나간 문장을 세어 보니, 4분의 3은 코드 어디에도 없는 문장이었습니다.</p>
+  <div class="shot" style="margin-top:8mm"><img src="../assets/diagrams/egress.png" alt="" /></div>
+  <pre class="code">BEGIN;
+DEALLOCATE ALL;
+<b>SELECT ...;</b>   <i>-- 필요한 건 이것뿐</i>
+COMMIT;</pre>
   <div class="cols c2" style="margin-top:8mm;text-align:left">
-    <div>
-      <h3>무슨 일이 있었나</h3>
-      <p>글을 고치면 서버가 상세 화면을 미리 다시 만들었습니다. 응답이 나간 뒤 함수가 멈추면서, 열려 있던 DB 트랜잭션이 연결을 쥐고 놓지 않았습니다.</p>
-    </div>
-    <div>
-      <h3>연결 수를 늘리는 대신 원인을 없앴습니다</h3>
-      <p>서버가 상세 화면을 미리 다시 만드는 일을 없애고, 글을 고치면 CDN에서 그 글만 비우게 했습니다. 다음에 여는 사람이 있을 때 한 번 그립니다.</p>
-    </div>
-    <div>
-      <h3>재 보니 저장이 더 비쌌습니다</h3>
-      <p>상세 화면을 한 번 저장하는 값이 새로 그리는 값의 9~20배였습니다. 미리 만들어 두는 방식은 홈과 랭킹처럼 여럿이 같은 화면을 보는 곳에만 남겼습니다.</p>
-    </div>
-    <div>
-      <h3>더 싼 Cloudflare를 버린 이유</h3>
-      <p>직접 재 보니 KT 인터넷에서 쓰기 어려울 만큼 느렸습니다. 사용자가 대부분 한국에 있어 Vercel에 남고, 대신 새는 비용을 찾았습니다.</p>
-    </div>
+    <div class="tile"><h3>첫 번째 범인은 채팅 목록</h3><p>마지막 메시지 하나만 보려고 take: 1을 썼는데, 방이 여러 개면 Prisma는 LIMIT 없이 전부 읽고 메모리에서 하나만 남깁니다. 15초마다 그러고 있었습니다.</p></div>
+    <div class="tile"><h3>한 달 뒤 또 넘었습니다</h3><p>문장 2만 1천 개를 보내고 받은 건 1만 2천 행이었습니다. 무거운 쿼리가 아니라 횟수가 문제였습니다.</p></div>
+    <div class="tile"><h3>드라이버를 바꿨습니다</h3><p>연결을 나눠 쓰는 모드에서 Prisma 기본 엔진이 붙이는 문장이라, adapter-pg로 바꿨습니다. 개발 DB에서 다시 재니 DEALLOCATE ALL은 한 번도 늘지 않았습니다.</p></div>
+    <div class="tile"><h3>감수한 것</h3><p>요청마다 하던 계정 확인을 30초 동안 기억하게 했습니다. 대신 정지한 계정이 최대 30초 더 움직일 수 있습니다.</p></div>
   </div>
   <div class="pn">4</div>
 </section>
 
-<!-- 5. 브리디 서버 -->
-<section class="page center">
-  <div class="product">브리디 서버</div>
-  <h2 class="hl">API도 DB도<br />직접 설계했습니다.</h2>
-  <p class="lede">웹과 iOS, 안드로이드 앱이 같은 API를 씁니다. 로그인부터 탈퇴, 정산, 운영 제재까지 서버 규칙으로 처리합니다.</p>
-  <div class="spec s4" style="margin-top:12mm">
-    <div><b>340개+</b><span>API 라우트</span></div>
-    <div><b>130개</b><span>Prisma 모델</span></div>
-    <div><b>148개</b><span>마이그레이션</span></div>
-    <div><b>3개</b><span>매일 도는 Vercel Cron</span></div>
-  </div>
-  <div class="cols c2" style="margin-top:12mm;text-align:left">
-    <div class="tile">
-      <h3>로그인과 토큰</h3>
-      <p>카카오, 구글, 애플 로그인을 붙였습니다. 토큰은 30분짜리 access와 30일짜리 refresh로 나눈 stateless JWT입니다. 토큰마다 사용자 버전을 담아 두고, 정지나 탈퇴 때 버전을 올려 이미 나간 토큰을 한 번에 막습니다.</p>
-    </div>
-    <div class="tile">
-      <h3>탈퇴해도 거래 기록은 남게</h3>
-      <p>탈퇴하면 글과 채팅은 남기고 계정만 익명으로 바꿉니다. 분쟁이나 실수로 한 탈퇴에 대비해 개인정보는 30일 따로 보관했다가 크론이 지웁니다. 진행 중인 경매나 거래가 있으면 탈퇴를 막습니다.</p>
-    </div>
-    <div class="tile">
-      <h3>운영 제재</h3>
-      <p>신고를 받으면 숨김, 경고, 기간 정지를 줄 수 있습니다. 정지 기간은 합산되고 모든 조치는 이력 테이블에 남습니다. 진행 중인 경매를 숨기면 입찰이 더 붙지 않게 자동으로 취소합니다.</p>
-    </div>
-    <div class="tile">
-      <h3>동네 브리더 찾기</h3>
-      <p>좌표는 저장하지 않고 시군구 단위로만 찾습니다. 같은 시군구에 아무도 없으면 시도로 넓힙니다. 노출을 켠 사람만 보이고, 서로 차단한 사람은 양쪽 다 뺍니다.</p>
-    </div>
-    <div class="tile">
-      <h3>경매 마감과 정산</h3>
-      <p>마감 시각이 지난 경매를 찾아 낙찰과 유찰을 정하고, 낙찰자와 분양자에게 알림을 보냅니다. 랭킹 알림과 시즌 집계, 탈퇴 정보 파기도 매일 크론으로 돕니다.</p>
-    </div>
-    <div class="tile">
-      <h3>DB를 지키는 장치</h3>
-      <p>데이터를 지우거나 덮어쓰는 마이그레이션은 CI와 빌드에서 멈춥니다. 그래서 새 컬럼은 기본값만으로 동작하게 설계합니다. 운영 DB는 매일 자동으로 암호화 백업을 남깁니다.</p>
-    </div>
+<!-- 브리디 캐시 장애 -->
+<section class="page  center">
+  <div class="product">브리디 · 장애</div>
+  <h2 class="hl">캐시가<br />DB를 세웠습니다.</h2>
+  <p class="lede">어느 날 요청이 줄줄이 실패했습니다. 분양글을 고칠 때마다 DB 연결이 하나씩 묶여서 결국 바닥났습니다.</p>
+  <div class="shot" style="margin-top:6mm"><img src="../assets/diagrams/bredy.png" alt="" /></div>
+  <div class="cols c2" style="margin-top:8mm;text-align:left">
+    <div class="tile"><h3>왜 바꿨었나</h3><p>Vercel 첫 청구 기간에 사용료가 128달러 나왔습니다. 상세 화면을 한 번 저장하는 값이 새로 그리는 값의 9~20배라, 열 때 그리고 CDN에 하루 두는 방식으로 바꿨습니다.</p></div>
+    <div class="tile"><h3>남겨 둔 호출 한 줄</h3><p>글을 고치면 "다시 만들어 둬"라고 부르는 옛날 코드가 남아 있었습니다. 2주 뒤 이 호출이 장애가 됐습니다.</p></div>
+    <div class="tile"><h3>연결이 묶인 이유</h3><p>응답이 먼저 나가면 서버리스 함수는 그리던 도중에 멈춥니다. 열려 있던 트랜잭션이 연결을 쥔 채 남았습니다.</p></div>
+    <div class="tile"><h3>고친 방법</h3><p>그 호출을 없애고 CDN에서 그 글만 비웁니다. 좋아요나 댓글로는 비우지 않습니다. 비용을 줄인 과정은 <a href="https://github.com/ytw418/vercel-cost-diet">vercel-cost-diet</a>에 공개했습니다.</p></div>
   </div>
   <div class="pn">5</div>
+</section>
+
+<!-- 브리디 첫 화면 JS -->
+<section class="page gray center">
+  <div class="product">브리디 · 화면 속도</div>
+  <h2 class="hl">한국 사람에게<br />일본어 사전을 보내고 있었습니다.</h2>
+  <p class="lede">번역 사전 1.4MB가 모든 방문자의 첫 화면에 실려 나갔습니다. 사전을 떼어 내고 한 번 더 줄인 결과입니다.</p>
+  <div class="shot" style="margin-top:7mm"><img src="../assets/diagrams/js.png" alt="" /></div>
+  <div class="cols c2" style="margin-top:8mm;text-align:left">
+    <div class="tile"><h3>파일 419개를 따라온 사전</h3><p>번역 함수 하나가 사전 세 개를 한꺼번에 불러왔습니다. 그 언어를 고를 때만 받게 했습니다.</p></div>
+    <div class="tile"><h3>오류 수집은 화면 다음에</h3><p>Sentry는 화면이 뜬 뒤에 받습니다. 그 전에 난 오류는 모아 뒀다가 보냅니다.</p></div>
+    <div class="tile"><h3>링크 179곳</h3><p>보이기만 해도 다음 페이지를 미리 받던 것을, 마우스나 손가락이 닿을 때만 받게 바꿨습니다. 다시 섞이지 않게 린트 규칙으로 막았습니다.</p></div>
+    <div class="tile"><h3>앱도 같이</h3><p>아이콘 1,600여 개 중 쓰는 28개만 남겼고, 안드로이드 코드 크기는 62.5MB에서 25.0MB로 줄였습니다.</p></div>
+  </div>
+  <div class="pn">6</div>
 </section>
 
 <!-- 다이브 1 -->
@@ -223,15 +206,30 @@
     <div><h3>AI와 함께 쓴 코드</h3><p>코드는 AI와 함께 썼습니다. 무엇을 만들지, 어디까지 믿을지는 제가 정하고 테스트와 실제 화면으로 확인했습니다.</p></div>
     <div><h3>지금 상태</h3><p>웹은 열려 있고, 스토어 등록과 웹 결제 심사를 준비하고 있습니다. 이용자는 아직 적습니다.</p></div>
   </div>
-  <div class="pn" style="color:#6e6e73">6</div>
+  <div class="pn" style="color:#6e6e73">7</div>
+</section>
+
+<!-- 다이브 첫 글자 -->
+<section class="page  center">
+  <div class="product">다이브 · 답하는 속도</div>
+  <h2 class="hl">9초 걸리던 첫 글자를<br />1초로 줄였습니다.</h2>
+  <p class="lede">스무 번에 한 번은 첫 글자가 4~9초 뒤에 떴습니다. 생각을 끄면 빨라지지만, 이번에는 제 지시문이 답에 새어 나왔습니다.</p>
+  <div class="shot" style="margin-top:6mm"><img src="../assets/diagrams/prompt.png" alt="" /></div>
+  <div class="cols c2" style="margin-top:8mm;text-align:left">
+    <div class="tile"><h3>첫 번째 방법은 버렸습니다</h3><p>2.5초를 기다려도 안 오면 끊고 다시 쓰게 했습니다. 끊은 답의 비용까지 내야 하는 방법이라, 다섯 시간 뒤 원인을 고치고 지웠습니다.</p></div>
+    <div class="tile"><h3>지시의 자리를 옮겼습니다</h3><p>대화 끝에 따로 붙이던 지시를 이용자의 말과 한 묶음으로 보냈습니다. 생각을 꺼도 지시가 새지 않았습니다.</p></div>
+    <div class="tile"><h3>말 뒤에 붙인 이유</h3><p>앞에 두면 다음 차례에 앞부분이 달라져 캐시를 다시 쓰지 못합니다. 캐시로 읽으면 값이 10분의 1입니다.</p></div>
+    <div class="tile"><h3>확인한 범위</h3><p>답 721개에서 34개가 늦은 것을 찾았고, 고친 뒤 첫 답 32개와 열 번 이어지는 대화 4개로 확인했습니다.</p></div>
+  </div>
+  <div class="pn">8</div>
 </section>
 
 <!-- 다이브 2 -->
 <section class="page center">
   <div class="product">다이브 · 비용과 품질</div>
-  <h2 class="hl">인기가 많을수록<br />돈이 나가는 서비스라서.</h2>
+  <h2 class="hl">인기가 많아지면<br />망하는 구조였습니다.</h2>
   <p class="lede">무료 대화 한 번마다 AI 비용이 듭니다. 한도가 차면 다 막는 대신, 덜 중요한 것부터 닫히게 했습니다.</p>
-  <div class="shot" style="margin-top:6mm"><img src="img/diagram-dive.png" alt="다이브 비용 구조" /></div>
+  <div class="shot" style="margin-top:6mm"><img src="../assets/diagrams/dive.png" alt="다이브 비용 구조" /></div>
   <div class="spec s4" style="margin-top:7mm">
     <div><b>41 → 5</b><span>크게 잘못된 답<br />156개 중, 편집자 역할 AI 채점</span></div>
     <div><b>7.90 : 6.22</b><span>Sonnet과 Haiku 점수<br />48쌍을 섞어 비교</span></div>
@@ -240,15 +238,15 @@
   </div>
   <div class="cols c2" style="margin-top:9mm;text-align:left">
     <div class="tile">
-      <h3>느낌으로 "좋아졌다"고 하지 않기</h3>
+      <h3>좋아졌는지 섞어서 채점</h3>
       <p>고치기 전과 뒤의 답을 섞어 어느 쪽인지 모르게 채점했습니다. 많이 줄었지만 처음 정한 합격선에는 못 미쳐서, 통과로 치지 않고 더 고쳤습니다.</p>
     </div>
     <div class="tile">
-      <h3>결제는 브라우저를 믿지 않기</h3>
+      <h3>결제는 서버가 다시 확인</h3>
       <p>서버가 결제사에 다시 물어 상점과 금액이 맞을 때만 지급합니다. 같은 알림이 두 번 와도 한 번만 주고, 환불하면 회수합니다.</p>
     </div>
   </div>
-  <div class="pn">7</div>
+  <div class="pn">9</div>
 </section>
 
 <!-- 앨리스 -->
@@ -257,89 +255,23 @@
   <h2 class="hl">오래 기억하고,<br />초안까지 해 두는 비서.</h2>
   <p class="lede">슬랙, 디스코드, 휴대폰 어디서 말을 걸어도 같은 기억으로 답하고, 코드를 고쳐 초안 PR까지 올리는 제 AI 비서입니다.</p>
   <div class="links"><a href="https://blog.naver.com/bredy_team/224530067357">만든 이야기</a></div>
-  <div class="shot" style="margin-top:7mm"><img src="img/diagram-alice.png" alt="앨리스 구조" /></div>
+  <div class="shot" style="margin-top:7mm"><img src="../assets/diagrams/alice.png" alt="앨리스 구조" /></div>
   <div class="cols c2" style="margin-top:7mm;text-align:left">
     <div class="tile">
       <h3>기억은 승인한 것만</h3>
       <p>AI가 한 번 잘못 기억하면 그다음 답이 계속 틀립니다. 대화는 모두 보관하되, 오래 가는 기억은 제가 승인한 것만 남깁니다.</p>
     </div>
     <div class="tile">
-      <h3>벡터 DB 없이 60번 중 46번</h3>
-      <p>뜻만 비슷한 말로는 60번 중 4번만 찾던 것이, 검색어를 세 번 바꿔 보게 하니 46번이 됐습니다. 검색어도 AI가 만든 작은 시험이라 대화가 쌓이면 다시 잽니다.</p>
+      <h3>벡터 DB는 아직 안 붙였습니다</h3>
+      <p>지난 대화 500여 개를 그냥 다 훑는데 0.1초도 안 걸립니다. 가짜 대화로 재 보니 5천 개면 0.5초, 2만 개면 2초였습니다. 느려지면 그때 바꿉니다.</p>
     </div>
     <div class="tile">
-      <h3>바뀐 게 없으면 AI를 안 부르기</h3>
-      <p>하다 멈춘 일이 있는지 30분마다 살핍니다. 바뀐 것이 없으면 AI를 부르지 않아 비용이 들지 않습니다.</p>
+      <h3>약한 점도 재 뒀습니다</h3>
+      <p>뜻만 비슷한 말로는 60번 중 4번만 찾았고, 말을 세 번 바꿔 찾게 하니 46번이 됐습니다. 검색어도 AI가 만든 작은 시험입니다.</p>
     </div>
     <div class="tile">
       <h3>외부 패키지 0개</h3>
       <p>Python 표준 라이브러리만으로 만들었습니다. 따로 설치할 것이 적어 컴퓨터를 바꿔도 금방 옮깁니다. 개인 대화가 있어 저장소는 공개하지 않습니다.</p>
-    </div>
-  </div>
-  <div class="pn">8</div>
-</section>
-
-<!-- 7. 지표 -->
-<section class="page center">
-  <h2 class="hl" style="margin-top:4mm">숫자를 보고 고쳤습니다.</h2>
-  <p class="lede">만들고 끝내지 않고, 나온 숫자를 보고 다음 할 일을 정했습니다.</p>
-  <div class="cols c2" style="margin-top:11mm;text-align:left">
-    <div class="tile">
-      <div class="spec" style="text-align:left"><b>11명 → 590명</b><span>브리디 일 웹 방문 · SEO/AEO 체류</span></div>
-      <p style="margin-top:3mm">서버 HTML·JSON-LD·사이트맵·llms.txt를 정비해 닷새 만에 115명, 최고 590명(주간 1,985명·이탈률 18%)까지 올랐고 네이버·구글 검색 유입자는 1인당 10–15페이지씩 봅니다.</p>
-    </div>
-    <div class="tile">
-      <div class="spec" style="text-align:left"><b>145명 · 33%</b><span>앱 하루 이용자 최고 · 다음 날 재방문 최고</span></div>
-      <p style="margin-top:3mm">출시 주 가입이 2배(57→121명)·채팅이 70→668개로 늘었고, 앱 DAU 최고 145명(평소 70–107명대), 신규 D1 리텐션 최대 31–33%를 기록했습니다.</p>
-    </div>
-    <div class="tile">
-      <div class="spec" style="text-align:left"><b>0% → 79%</b><span>Cue 가입 중 유입 채널이 보이는 비율</span></div>
-      <p style="margin-top:3mm">광고비가 가입으로 이어지는지 처음으로 볼 수 있게 됐습니다. 가입 API에 유입값을 싣고, 도메인을 넘어가도 끊기지 않게 했습니다.</p>
-    </div>
-    <div class="tile">
-      <div class="spec" style="text-align:left"><b>3.6배</b><span>Cue 월 가입, 8월에서 10월</span></div>
-      <p style="margin-top:3mm">같은 기간 주간 활성 사용자는 7배, 에이전트 주간 대화는 29배가 됐습니다. 매일 아침 이탈 구간과 가설을 뽑아 공유하며 함께 고친 기간입니다.</p>
-    </div>
-    <div class="tile">
-      <div class="spec" style="text-align:left"><b>21 대 3</b><span>틀린 지표와 봇부터 걸러내기</span></div>
-      <p style="margin-top:3mm">분양글 상세 이벤트는 21세션인데 페이지뷰는 3세션이었습니다. 측정 결함 4건을 먼저 고쳤고, 페이스북 이탈 100%도 데이터센터를 확인해 봇으로 걸러 냈습니다.</p>
-    </div>
-    <div class="tile">
-      <div class="spec" style="text-align:left"><b>72명 → 0명</b><span>iOS 인앱에서만 깨지던 오류 잡기</span></div>
-      <p style="margin-top:3mm">PostHog 예외 로그에서 iOS Threads 인앱에서만 하이드레이션 오류(#418)가 나는 패턴을 찾았습니다. 전화번호 자동 링크를 꺼서 이후 0건으로 내려왔습니다.</p>
-    </div>
-  </div>
-  <div class="pn">9</div>
-</section>
-
-<!-- 8. Vercel 비용 -->
-<section class="page gray center">
-  <div class="product">브리디 · 언니노트</div>
-  <h2 class="hl">요금 고지서부터<br />뜯어봤습니다.</h2>
-  <p class="lede">Vercel Pro로 옮긴 첫 청구 기간, 두 서비스 사용료가 128.49달러 나왔습니다. 항목별로 원인을 나눠 보고 쓰지 않아도 되는 비용부터 걷어냈습니다.</p>
-  <div class="links"><a href="https://github.com/ytw418/vercel-cost-diet">github.com/ytw418/vercel-cost-diet</a></div>
-  <div class="spec s4" style="margin-top:10mm">
-    <div><b>$128.49</b><span>Pro 첫 청구 기간 사용료</span></div>
-    <div><b>2.75배</b><span>무료 때보다 늘어난 빌드 시간</span></div>
-    <div><b>29배</b><span>무료 한도 대비 ISR 쓰기</span></div>
-    <div><b>$0.29/일</b><span>최적화 후 최근 3일 평균</span></div>
-  </div>
-  <div class="cols c2" style="margin-top:10mm;text-align:left">
-    <div class="tile">
-      <h3>미리보기 빌드 790번</h3>
-      <p>작업 브랜치와 dev에 푸시할 때마다 미리보기 빌드가 돌아 25일 동안 790번, 33시간을 빌드했습니다. 이제 Vercel은 main만 빌드하고, 타입 검사는 머지 전에 로컬에서 돌립니다.</p>
-    </div>
-    <div class="tile">
-      <h3>ISR은 열린 페이지만</h3>
-      <p>언니노트는 배포하자마자 모든 페이지를 미리 만들고, 9개 언어 페이지를 매일 다시 만들었습니다. 누가 실제로 열었거나 글이 바뀐 페이지만 만들고, 카테고리 목록은 CDN에 30분 둡니다.</p>
-    </div>
-    <div class="tile">
-      <h3>봇은 이름을 보고 막기</h3>
-      <p>언니노트 비용의 60%쯤은 SEO 분석 봇과 크롤러였습니다. 이름이 확인된 봇만 방화벽에서 막고, 구글·네이버와 ChatGPT·Claude 같은 검색·AI 봇은 열어 둬서 검색 노출은 지켰습니다. 앱 API가 막히지 않는지도 확인했습니다.</p>
-    </div>
-    <div class="tile">
-      <h3>다시 튀지 않게</h3>
-      <p>안 쓰는 프로젝트 16개를 지우고 Fluid compute와 지출 한도·자동 일시정지를 걸었습니다. 하루 사용액이 1달러 밑(최근 3일 평균 0.29달러)으로 내려왔고, 이 순서를 스킬로 공개했습니다.</p>
     </div>
   </div>
   <div class="pn">10</div>
@@ -446,49 +378,9 @@
   <div class="pn">14</div>
 </section>
 
-<!-- 12. 기술 -->
-<section class="page gray">
-  <div class="center">
-    <h2 class="hl">이렇게 만듭니다.</h2>
-    <p class="lede">프로젝트마다 직접 설정하고 운영해 본 것들입니다.</p>
-  </div>
-  <div class="cols c2" style="margin-top:12mm">
-    <div class="tile">
-      <h3>배포</h3>
-      <p>웹은 main만 Vercel이 빌드하고, 운영 릴리스 PR은 CI 품질 검사를 통과해야 머지됩니다. 데이터를 덮어쓰는 마이그레이션은 CI가 빌드를 멈춥니다. 앱은 JS만 바뀌면 EAS Update로 바로 내고, 네이티브가 바뀌면 fingerprint로 알아채 스토어 빌드를 만듭니다.</p>
-    </div>
-    <div class="tile">
-      <h3>캐싱과 Vercel</h3>
-      <p>상세 화면은 CDN에 두고 바뀐 글의 태그만 비웁니다. 홈과 랭킹은 ISR로 만듭니다. 목록 API는 s-maxage와 stale-while-revalidate로 CDN에 둡니다. 알림 발송은 Vercel Cron으로 돌리고, 환경변수는 프리뷰와 운영을 나눠 둡니다.</p>
-    </div>
-    <div class="tile">
-      <h3>테스트와 배포 확인</h3>
-      <p>Playwright로 로그인, 채팅, 관심 등록을 확인하고 모바일 바텀시트는 CDP로 실제 터치를 보내 닫히는지 봅니다. 프리뷰 배포가 실제 커밋을 반영했는지 SHA로 확인하고 화면 캡처도 자동으로 붙습니다.</p>
-    </div>
-    <div class="tile">
-      <h3>서버 상태</h3>
-      <p>앱은 TanStack Query, 웹은 SWR을 씁니다. 관심 분야를 쿼리 키에 넣어 목록 캐시를 나누고, 채팅과 댓글은 낙관적 업데이트로 보내자마자 보입니다. 워크스페이스를 바꾼 뒤 늦게 도착한 응답은 버립니다.</p>
-    </div>
-    <div class="tile">
-      <h3>다국어</h3>
-      <p>Cue는 구글 시트에서 번역 파일까지 자동으로 이어집니다. 브리디는 화면 언어로 피드와 분양글 나라 버전을 나눴습니다.</p>
-    </div>
-    <div class="tile">
-      <h3>AI 하네스와 토큰 절약</h3>
-      <p>프록시와 세션 로그(jsonl)로 모델 서버에 실제로 무엇이 실려 가는지 확인해 안 쓰는 도구 스키마를 걷어냈습니다. 사내 문서는 관계도(onto.py)로 필요한 것만 뽑아 넣고, 버그 재현 실험으로 '실응답 확인' 규칙을 세워 토큰 비용을 줄였습니다.</p>
-    </div>
-  </div>
-  <div class="tile stack" style="margin-top:9mm">
-    <p><span class="k">화면</span>&nbsp;&nbsp; React, Next.js, SvelteKit, React Native(Expo), Three.js, Turborepo, TypeScript, Tailwind</p>
-    <p style="margin-top:1.4mm"><span class="k">서버 · AI</span>&nbsp;&nbsp; Next.js API, Prisma, PostgreSQL, Kotlin·Spring(API 기여), Python(자동화), Supabase, SQLite, Claude API, Claude Code, Codex</p>
-    <p style="margin-top:1.4mm"><span class="k">운영 · QA</span>&nbsp;&nbsp; PostHog, Sentry, Playwright, Vercel, GitHub Actions, EAS</p>
-  </div>
-  <div class="pn">15</div>
-</section>
-
 <!-- 13. 경력 요약 -->
 <section class="page center">
-  <h2 class="hl" style="margin-top:20mm">지나온 곳.</h2>
+  <h2 class="hl" style="margin-top:6mm">지나온 곳.</h2>
   <div style="max-width:130mm;margin:14mm auto 0">
     <div class="tile row">
       <div><h3>BHSN</h3><p>AI 계약 서비스 앨리비와 Cue</p></div><p>2025.06부터</p>
@@ -502,10 +394,15 @@
       <div><h3>앨리스</h3><p>제 일을 기억하는 개인 AI 비서</p></div><p>2026.12부터</p>
     </div>
   </div>
-  <p style="margin-top:22mm;font-size:12pt;color:var(--text)">같이 일하고 싶으시면 연락 주세요.</p>
+  <div class="tile stack" style="margin:6mm auto 0;max-width:130mm;text-align:left">
+    <p><span class="k">화면</span>&nbsp;&nbsp; React, Next.js, SvelteKit, React Native(Expo), Three.js, TypeScript</p>
+    <p style="margin-top:1.4mm"><span class="k">서버와 AI</span>&nbsp;&nbsp; Next.js API, Prisma, PostgreSQL, Supabase, Kotlin·Spring(API 기여), Python, Claude API</p>
+    <p style="margin-top:1.4mm"><span class="k">운영</span>&nbsp;&nbsp; Vercel, PostHog, Sentry, Playwright, GitHub Actions, EAS</p>
+  </div>
+  <p style="margin-top:12mm;font-size:12pt;color:var(--text)">같이 일하고 싶으시면 연락 주세요.</p>
   <p style="margin-top:2mm;font-size:11pt"><a href="mailto:ytw418@naver.com">ytw418@naver.com</a></p>
   <p style="margin-top:4mm"><a href="https://blog.naver.com/bredy_team">브리디 네이버 블로그</a> &nbsp;&nbsp; <a href="https://blog.naver.com/PostList.naver?blogId=bredy_team&amp;categoryNo=24">브리디 개발일지</a> &nbsp;&nbsp; <a href="https://blog.naver.com/PostList.naver?blogId=bredy_team&amp;categoryNo=37">다이브 개발일지</a></p>
-  <div class="pn">16</div>
+  <div class="pn">15</div>
 </section>
 
 </body>

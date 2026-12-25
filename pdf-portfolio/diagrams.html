@@ -1,54 +1,33 @@
-<!doctype html><html lang=ko><meta charset=utf-8><style>
+<!doctype html><html lang=ko><meta charset=utf-8><title>구조도 원본</title><style>
 @font-face{font-family:P;src:url(img/Pretendard-Regular.otf);font-weight:400}
 @font-face{font-family:P;src:url(img/Pretendard-SemiBold.otf);font-weight:600}
 @font-face{font-family:P;src:url(img/Pretendard-Bold.otf);font-weight:700}
-*{box-sizing:border-box;margin:0}body{font-family:P;color:#1d1d1f;word-break:keep-all;width:1200px;background:#fff}
-.d{width:1200px;padding:44px 40px 40px;background:#fff}
-h2{font-size:29px;font-weight:700;margin-bottom:26px;letter-spacing:-.02em}
-.r{display:flex;align-items:stretch}
-.b{flex:1;border-radius:18px;background:#f5f5f7;padding:20px 20px 18px}
-.b b{display:block;font-size:22px;font-weight:700;line-height:1.35}
-.b p{font-size:18px;line-height:1.5;color:#55555b;margin-top:7px}
-.a{width:44px;display:flex;align-items:center;justify-content:center;flex:none}
-.a svg{width:26px}
-.k{color:#fff}.k p{color:rgba(255,255,255,.88)}
-.or .k{background:#d4570a}.or .t{background:#fff1e6}
-.re .k{background:#d92648}.re .t{background:#fff0f2}
-.bl .k{background:#2457c5}.bl .t{background:#edf3ff}
-.dn{height:44px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:18px;font-weight:600;color:#55555b}
-.dn svg{width:22px;transform:rotate(90deg)}
-.g{gap:16px}
-</style><body>
+*{box-sizing:border-box;margin:0}body{font-family:P;color:#1d1d1f;word-break:keep-all;background:#fff}
+.d{width:1200px;padding:40px;background:#fff}
+h2{font-size:30px;font-weight:700;margin-bottom:26px;letter-spacing:-.02em;line-height:1.35}
+.r{display:flex;align-items:stretch}.g{gap:16px}
+.b{flex:1;border-radius:18px;background:#f5f5f7;padding:22px 20px 20px}
+.b b{display:block;font-size:24px;font-weight:700;line-height:1.35}
+.b p{font-size:20px;line-height:1.45;color:#55555b;margin-top:8px}
+.a{width:44px;display:flex;align-items:center;justify-content:center;flex:none}.a svg{width:26px;height:26px}
+.k b{color:#fff}.k p{color:rgba(255,255,255,.92)}
+.or .k{background:#c24e08}.or .t{background:#fff1e6}.re .k{background:#d92648}.re .t{background:#fff0f2}.bl .k{background:#2457c5}.bl .t{background:#edf3ff}
+.dn{padding:20px 0 14px;font-size:21px;font-weight:600;color:#55555b}
+.n{font-size:20px;line-height:1.5;color:#55555b;margin-top:22px}
+.bar{display:flex;gap:3px;height:92px}.bar div{border-radius:6px;padding:14px 18px;font-size:22px;font-weight:600;line-height:1.35;white-space:nowrap}
+.bar .o{background:#dcdce1}.bar .q{background:#e8661b;color:#fff}
+.js{display:grid;grid-template-columns:150px 1fr 90px;row-gap:22px;column-gap:18px;align-items:center;font-size:23px}
+.js .nm{font-weight:600}.js .pc{font-weight:700;text-align:right}
+.js .bs div{height:24px;border-radius:0 4px 4px 0;position:relative}.js .bs div+div{margin-top:2px}
+.js .bs span{position:absolute;left:100%;margin-left:10px;top:50%;transform:translateY(-50%);font-size:19px;color:#55555b;white-space:nowrap}
+.js .w{background:#c9c9cf}.js .c{background:#e8661b}.js .c span{color:#1d1d1f;font-weight:600}
+.lg{display:flex;gap:26px;font-size:20px;color:#55555b;margin-bottom:22px}.lg i{display:inline-block;width:16px;height:16px;border-radius:4px;margin-right:9px;vertical-align:-1px}
+.m .d{width:600px;padding:26px 22px}.m h2{font-size:29px;margin-bottom:22px}
+.m .r{flex-direction:column}.m .a{width:100%;height:36px}.m .a svg{transform:rotate(90deg)}
+.m .b b{font-size:26px}.m .b p{font-size:23px;margin-top:5px}.m .dn,.m .n,.m .lg{font-size:23px}
+.m .bar{height:auto;flex-direction:column}.m .bar div{width:auto!important;font-size:25px;white-space:normal;display:flex;align-items:center}
+.m .js{grid-template-columns:104px 1fr 76px;column-gap:10px;font-size:23px;row-gap:26px}.m .js .bs{padding-right:78px}.m .js .bs span{font-size:21px;margin-left:7px}
+.w2{flex:2.08}</style>
 <svg width=0 height=0 style="position:absolute"><symbol id=ar viewBox="0 0 24 24"><path d="M3 12h16M13 6l6 6-6 6" fill=none stroke="#8e8e93" stroke-width=2.4 stroke-linecap=round stroke-linejoin=round /></symbol></svg>
-<div class="d or" id=bredy><h2>브리디: 글 하나를 고치면 그 글의 캐시만 비웁니다</h2>
-<div class=r><div class=b><b>보는 사람</b><p>웹, iOS, Android가 같은 API를 씁니다</p></div><div class=a><svg><use href=#ar /></svg></div>
-<div class="b k"><b>CDN</b><p>상세 화면을 하루 보관하고, 있으면 여기서 바로 답합니다</p></div><div class=a><svg><use href=#ar /></svg></div>
-<div class=b><b>Next.js 서버</b><p>보관본이 없을 때만 한 번 그립니다</p></div><div class=a><svg><use href=#ar /></svg></div>
-<div class=b><b>PostgreSQL</b><p>모델 130개, Prisma로 관리합니다</p></div></div>
-<div class=dn style="height:52px">글을 고쳤을 때</div>
-<div class=r><div class="b t"><b>글쓴이가 수정</b><p>제목, 가격, 사진을 바꿉니다</p></div><div class=a><svg><use href=#ar /></svg></div>
-<div class="b t"><b>DB에 저장</b><p>바뀐 내용을 저장합니다</p></div><div class=a><svg><use href=#ar /></svg></div>
-<div class="b t"><b>그 글의 태그만 비움</b><p>서버가 화면을 미리 다시 그리지 않아 DB 연결을 붙잡지 않습니다</p></div><div class=a><svg><use href=#ar /></svg></div>
-<div class="b t"><b>다음 사람이 새 화면</b><p>실제로 여는 사람이 있을 때 한 번만 그립니다</p></div></div></div>
-
-<div class="d re" id=dive><h2>다이브: 답을 만들기 전에 돈부터 확인합니다</h2>
-<div class=r><div class=b><b>한마디 보냄</b><p>iOS, Android, 웹이 한 코드입니다 (Expo)</p></div><div class=a><svg><use href=#ar /></svg></div>
-<div class="b k"><b>비용 확인</b><p>오늘 전체 한도와 이 사람 한도를 AI를 부르기 전에 봅니다</p></div><div class=a><svg><use href=#ar /></svg></div>
-<div class=b><b>모델 고르기</b><p>보통 대화는 Haiku, 긴 답장과 비밀 일기는 Sonnet</p></div><div class=a><svg><use href=#ar /></svg></div>
-<div class=b><b>답과 기억</b><p>중요한 약속은 이용자에게 물어보고 간직합니다</p></div></div>
-<div class=dn style="height:52px">한도를 지키는 세 가지 규칙</div>
-<div class="r g"><div class="b t"><b>다시 받기부터 멈춤</b><p>같은 답을 새로 뽑는 무료 기능이 가장 먼저 닫힙니다</p></div>
-<div class="b t"><b>많이 쓴 사람은 절약 모드</b><p>대화는 이어지고 한 번에 드는 값만 줄입니다</p></div>
-<div class="b t"><b>처음 온 사람 몫은 남김</b><p>하루 예산 일부를 떼어 두어 첫 대화는 할 수 있습니다</p></div></div></div>
-
-<div class="d bl" id=alice><h2>앨리스: AI는 초안까지, 결정은 사람이</h2>
-<div class=r><div class=b><b>어디서든 말 걸기</b><p>슬랙, 디스코드, 휴대폰 앱에서 같은 대화가 이어집니다</p></div><div class=a><svg><use href=#ar /></svg></div>
-<div class="b k"><b>앨리스</b><p>제 맥에서 늘 켜져 있고 꺼지면 스스로 다시 켜집니다</p></div><div class=a><svg><use href=#ar /></svg></div>
-<div class=b><b>코딩 작업장</b><p>따로 떼어 둔 폴더에서 고치고 초안 PR까지만 올립니다</p></div><div class=a><svg><use href=#ar /></svg></div>
-<div class="b t"><b>사람이 결정</b><p>머지, 배포, 결제, 삭제는 제가 합니다</p></div></div>
-<div class=dn style="height:52px">기억이 쌓이는 방법</div>
-<div class=r><div class="b t"><b>대화는 모두 보관</b><p>SQLite 전문 검색으로 지난 말을 찾습니다</p></div><div class=a><svg><use href=#ar /></svg></div>
-<div class="b t"><b>밤마다 정리</b><p>겹치거나 낡은 기억을 찾아 고칠 것을 제안합니다</p></div><div class=a><svg><use href=#ar /></svg></div>
-<div class="b t"><b>제가 승인</b><p>승인한 것만 오래 가는 기억이 됩니다</p></div><div class=a><svg><use href=#ar /></svg></div>
-<div class="b t"><b>모든 창구에 반영</b><p>어디서 말을 걸어도 같은 기억으로 답합니다</p></div></div></div>
-</body></html>
+<div class="d or" id="egress"><h2>30분 동안 DB로 나간 문장 2만 1천 개</h2><div class=bar><div class=o style="width:25%">BEGIN<br>5,216</div><div class=o style="width:25%">DEALLOCATE ALL<br>5,216</div><div class=o style="width:25%">COMMIT<br>5,216</div><div class=q style="width:25%">실제 조회<br>나머지 약 4분의 1</div></div><p class=n>회색은 Prisma 기본 엔진이 조회마다 자동으로 붙인 문장입니다. 드라이버를 바꿔 없앴습니다.</p></div><div class="d or" id="bredy"><h2>고친 뒤: 글을 고치면 그 글의 캐시만 비웁니다</h2><div class=dn style="padding-top:0">화면을 볼 때</div><div class="r "><div class="b "><b>보는 사람</b><p>웹에서 분양글을 엽니다</p></div><div class=a><svg><use href=#ar /></svg></div><div class="b k"><b>CDN</b><p>하루 보관한 화면이 있으면 바로 답합니다</p></div><div class=a><svg><use href=#ar /></svg></div><div class="b "><b>Next.js 서버</b><p>없을 때만 한 번 그립니다</p></div><div class=a><svg><use href=#ar /></svg></div><div class="b "><b>PostgreSQL</b><p>글 내용을 읽습니다</p></div></div><div class=dn>글을 고쳤을 때</div><div class="r "><div class="b t"><b>저장</b><p>바뀐 내용을 DB에 씁니다</p></div><div class=a><svg><use href=#ar /></svg></div><div class="b t"><b>그 글만 비움</b><p>CDN에서 태그로 지웁니다. 미리 다시 그리지 않습니다</p></div><div class=a><svg><use href=#ar /></svg></div><div class="b t"><b>다음 사람</b><p>새로 열 때 한 번 그려 다시 보관합니다</p></div></div></div><div class="d or" id="js"><h2>첫 화면에 받는 JS 크기 (gzip)</h2><div class=lg><span><i style="background:#c9c9cf"></i>줄이기 전</span><span><i style="background:#e8661b"></i>줄인 뒤</span></div><div class=js><div class=nm>홈</div><div class=bs><div class=w style="width:87.5%"><span>490KB</span></div><div class=c style="width:64.5%"><span>361KB</span></div></div><div class=pc>-26%</div><div class=nm>분양 목록</div><div class=bs><div class=w style="width:78.0%"><span>437KB</span></div><div class=c style="width:53.6%"><span>300KB</span></div></div><div class=pc>-31%</div><div class=nm>분양 상세</div><div class=bs><div class=w style="width:88.4%"><span>495KB</span></div><div class=c style="width:64.8%"><span>363KB</span></div></div><div class=pc>-27%</div><div class=nm>글 목록</div><div class=bs><div class=w style="width:67.1%"><span>376KB</span></div><div class=c style="width:40.9%"><span>229KB</span></div></div><div class=pc>-39%</div><div class=nm>로그인</div><div class=bs><div class=w style="width:66.4%"><span>372KB</span></div><div class=c style="width:42.1%"><span>236KB</span></div></div><div class=pc>-36%</div></div></div><div class="d re" id="prompt"><h2>AI에게 보내는 순서를 바꿨습니다</h2><div class=dn style="padding-top:0">전: 지시를 맨 뒤에 따로 보냄</div><div class="r g"><div class="b "><b>캐릭터 설정</b><p>모두에게 같은 글</p></div><div class="b "><b>지난 대화</b><p>여기까지의 이야기</p></div><div class="b "><b>이용자의 말</b><p>방금 보낸 한마디</p></div><div class="b k"><b>이번 답의 지시</b><p>작은 모델이 이 글을 답에 섞었습니다</p></div></div><div class=dn>후: 이용자의 말과 한 묶음으로 보냄</div><div class="r g"><div class="b t"><b>캐릭터 설정</b><p>캐시로 다시 읽음</p></div><div class="b t"><b>지난 대화</b><p>캐시로 다시 읽음</p></div><div class="b t w2"><b>이용자의 말 + 이번 답의 지시</b><p>말까지 캐시에 남기고, 지시는 그 뒤에 붙입니다. 생각을 꺼도 지시가 새지 않습니다</p></div></div></div><div class="d re" id="dive"><h2>답을 만들기 전에 돈부터 확인합니다</h2><div class="r "><div class="b "><b>한마디 보냄</b><p>앱과 웹이 한 코드입니다</p></div><div class=a><svg><use href=#ar /></svg></div><div class="b k"><b>비용 확인</b><p>오늘 전체 예산과 이 사람이 쓴 돈을 봅니다</p></div><div class=a><svg><use href=#ar /></svg></div><div class="b "><b>모델 고르기</b><p>보통은 Haiku, 긴 답장은 Sonnet</p></div><div class=a><svg><use href=#ar /></svg></div><div class="b "><b>답과 기억</b><p>중요한 약속은 물어보고 간직합니다</p></div></div><div class=dn>예산을 지키는 규칙</div><div class="r g"><div class="b t"><b>다시 받기부터 멈춤</b><p>같은 답을 새로 뽑는 무료 기능이 먼저 닫힙니다</p></div><div class="b t"><b>많이 쓴 사람은 절약 모드</b><p>대화는 이어지고 한 번에 드는 값만 줄입니다</p></div><div class="b t"><b>처음 온 사람 몫은 남김</b><p>예산 일부를 떼어 첫 대화는 할 수 있게 합니다</p></div></div></div><div class="d bl" id="alice"><h2>AI는 초안까지, 결정은 제가 합니다</h2><div class="r "><div class="b "><b>말 걸기</b><p>슬랙, 디스코드, 휴대폰</p></div><div class=a><svg><use href=#ar /></svg></div><div class="b k"><b>앨리스</b><p>제 맥에서 늘 켜져 있고, 꺼지면 스스로 다시 켜집니다</p></div><div class=a><svg><use href=#ar /></svg></div><div class="b "><b>작업장</b><p>따로 둔 폴더에서 고치고 초안 PR을 올립니다</p></div><div class=a><svg><use href=#ar /></svg></div><div class="b t"><b>제가 결정</b><p>머지, 배포, 결제, 삭제는 직접 합니다</p></div></div><div class=dn>기억이 쌓이는 방법</div><div class="r "><div class="b t"><b>대화 보관</b><p>오간 말을 모두 남깁니다</p></div><div class=a><svg><use href=#ar /></svg></div><div class="b t"><b>밤마다 정리</b><p>겹치거나 낡은 기억을 찾아 제안합니다</p></div><div class=a><svg><use href=#ar /></svg></div><div class="b t"><b>제가 승인</b><p>승인한 것만 오래 갑니다</p></div><div class=a><svg><use href=#ar /></svg></div><div class="b t"><b>모든 창구에 반영</b><p>어디서 물어도 같은 기억으로 답합니다</p></div></div></div>
+</html>
