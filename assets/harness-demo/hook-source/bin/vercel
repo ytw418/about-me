@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# 데모용 가짜 vercel CLI (실제 배포 안 함)
+if [[ " $* " == *" --prod "* ]]; then echo "🚀 Production: https://bredy.app [deployed]"; exit 0; fi
+echo "Vercel CLI 39.1.0"
+echo "🔍  Inspect: https://vercel.com/bredy/web/9xQk2"
+echo "✅  Preview: https://web-git-feat-chat-badge-bredy.vercel.app [12s]"
