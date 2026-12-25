@@ -192,16 +192,17 @@ COMMIT;</pre>
 <!-- 다이브 1 -->
 <section class="page dark center">
   <div class="product" style="color:#f5f5f7">다이브</div>
-  <h2 class="hl" style="color:#f5f5f7">약속을 기억하는<br />AI 캐릭터.</h2>
-  <p class="lede" style="color:#a1a1a6">같이 한 약속을 기억하고, 만난 날의 일기를 쓰는 캐릭터와 대화하는 앱입니다. 12월 23일에 첫 커밋을 했고 사흘 만에 웹으로 열었습니다.</p>
+  <h2 class="hl" style="color:#f5f5f7">속마음이 보이는<br />AI 캐릭터.</h2>
+  <p class="lede" style="color:#a1a1a6">여성 이용자를 먼저 생각하고 만든 캐릭터 채팅입니다. 말풍선을 누르면 속마음이 보이고, 같이 한 약속은 물어보고 기억합니다. 12월 23일에 첫 커밋을 했고 사흘 만에 웹으로 열었습니다.</p>
   <div class="links"><a href="https://dive-six-ashen.vercel.app/" style="color:#2997ff">웹에서 써 보기</a><a href="https://rofan-test.vercel.app/rofan/" style="color:#2997ff">로판 테스트</a><a href="https://blog.naver.com/PostList.naver?blogId=bredy_team&amp;categoryNo=37" style="color:#2997ff">개발일지</a><a href="https://blog.naver.com/bredy_team/224529997731" style="color:#2997ff">설계 이야기</a></div>
-  <div style="display:flex;justify-content:center;gap:4mm;margin-top:11mm">
-    <div class="shot" style="width:40.5mm"><img src="img/dive-chat.jpg" alt="대화" /></div>
+  <div style="display:flex;justify-content:center;gap:4mm;margin-top:10mm">
+    <div class="shot" style="width:40.5mm"><img src="img/dive-inner.jpg" alt="속마음" /></div>
     <div class="shot" style="width:40.5mm"><img src="img/dive-promise.jpg" alt="약속" /></div>
-    <div class="shot" style="width:40.5mm"><img src="img/dive-mind.jpg" alt="마음" /></div>
-    <div class="shot" style="width:40.5mm"><img src="img/dive-diary.jpg" alt="일기" /></div>
+    <div class="shot" style="width:40.5mm"><img src="img/dive-mind.jpg" alt="기억과 관계" /></div>
+    <div class="shot" style="width:40.5mm"><img src="img/dive-secret.jpg" alt="비밀 일기" /></div>
   </div>
-  <div class="cols c3 dk" style="margin-top:12mm;text-align:left">
+  <p style="color:#6e6e73;font-size:8pt;margin-top:4mm">실제 앱 화면입니다. 카이엘과 나눈 대화는 보여 드리려고 만든 예시입니다.</p>
+  <div class="cols c3 dk" style="margin-top:9mm;text-align:left">
     <div><h3>한 코드로 셋</h3><p>iOS, Android, 웹이 Expo 코드 하나로 돌아갑니다. 서버와 DB는 Supabase를 씁니다.</p></div>
     <div><h3>AI와 함께 쓴 코드</h3><p>코드는 AI와 함께 썼습니다. 무엇을 만들지, 어디까지 믿을지는 제가 정하고 테스트와 실제 화면으로 확인했습니다.</p></div>
     <div><h3>지금 상태</h3><p>웹은 열려 있고, 스토어 등록과 웹 결제 심사를 준비하고 있습니다. 이용자는 아직 적습니다.</p></div>
@@ -209,44 +210,79 @@ COMMIT;</pre>
   <div class="pn" style="color:#6e6e73">7</div>
 </section>
 
-<!-- 다이브 첫 글자 -->
-<section class="page  center">
-  <div class="product">다이브 · 답하는 속도</div>
-  <h2 class="hl">9초 걸리던 첫 글자를<br />1초로 줄였습니다.</h2>
-  <p class="lede">스무 번에 한 번은 첫 글자가 4~9초 뒤에 떴습니다. 생각을 끄면 빨라지지만, 이번에는 제 지시문이 답에 새어 나왔습니다.</p>
-  <div class="shot" style="margin-top:6mm"><img src="../assets/diagrams/prompt.png" alt="" /></div>
-  <div class="cols c2" style="margin-top:8mm;text-align:left">
-    <div class="tile"><h3>첫 번째 방법은 버렸습니다</h3><p>2.5초를 기다려도 안 오면 끊고 다시 쓰게 했습니다. 끊은 답의 비용까지 내야 하는 방법이라, 다섯 시간 뒤 원인을 고치고 지웠습니다.</p></div>
-    <div class="tile"><h3>지시의 자리를 옮겼습니다</h3><p>대화 끝에 따로 붙이던 지시를 이용자의 말과 한 묶음으로 보냈습니다. 생각을 꺼도 지시가 새지 않았습니다.</p></div>
-    <div class="tile"><h3>말 뒤에 붙인 이유</h3><p>앞에 두면 다음 차례에 앞부분이 달라져 캐시를 다시 쓰지 못합니다. 캐시로 읽으면 값이 10분의 1입니다.</p></div>
-    <div class="tile"><h3>확인한 범위</h3><p>답 721개에서 34개가 늦은 것을 찾았고, 고친 뒤 첫 답 32개와 열 번 이어지는 대화 4개로 확인했습니다.</p></div>
+<!-- 다이브 기억 -->
+<section class="page center">
+  <div class="product">다이브 · 기억과 대화 품질</div>
+  <h2 class="hl">다른 말로 물으면<br />하나도 못 찾았습니다.</h2>
+  <p class="lede">"엄마가 미용실 하셔"라고 한 사람이 "우리 어머니 직업 기억나?"라고 물으면 겹치는 낱말이 없습니다. 그래서 기억을 적을 때 나중에 물어볼 낱말 8개를 AI가 같이 적게 했습니다.</p>
+  <div class="shot" style="margin-top:3mm"><img src="../assets/diagrams/talk.png" alt="답 하나가 나오는 과정과 기억이 쌓이는 과정" /></div>
+  <div class="spec s4" style="margin-top:4mm">
+    <div><b>0 → 14</b><span>다른 말로 물었을 때<br />찾은 기억, 물음 20개 중</span></div>
+    <div><b>19 / 20</b><span>백 번 더 이야기한 뒤<br />맞힌 사실, 한 번 시험</span></div>
+    <div><b>39 → 18</b><span>같은 낱말을 되풀이한 답<br />132개 중</span></div>
+    <div><b>7 → 3</b><span>없는 일을 지어낸 답<br />옛일을 물은 36개 중</span></div>
+  </div>
+  <div class="cols c2" style="margin-top:8mm;text-align:left;gap:5mm">
+    <div class="tile"><h3>지어낸 기억은 버립니다</h3><p>몇 번째 말에서 나온 기억인지 번호를 적게 하고, 없는 번호를 대면 저장하지 않습니다. 중요한 일은 이용자에게 물어보고 기억합니다.</p></div>
+    <div class="tile"><h3>비밀은 AI에게도 숨깁니다</h3><p>"아직 말하지 마"라고 시키는 대신, 열 번과 서른 번 이야기한 뒤에야 비밀을 AI에게 보냅니다. 모르는 비밀은 말할 수가 없습니다.</p></div>
   </div>
   <div class="pn">8</div>
 </section>
 
-<!-- 다이브 2 -->
-<section class="page center">
-  <div class="product">다이브 · 비용과 품질</div>
-  <h2 class="hl">인기가 많아지면<br />망하는 구조였습니다.</h2>
-  <p class="lede">무료 대화 한 번마다 AI 비용이 듭니다. 한도가 차면 다 막는 대신, 덜 중요한 것부터 닫히게 했습니다.</p>
-  <div class="shot" style="margin-top:6mm"><img src="../assets/diagrams/dive.png" alt="다이브 비용 구조" /></div>
-  <div class="spec s4" style="margin-top:7mm">
-    <div><b>41 → 5</b><span>크게 잘못된 답<br />156개 중, 편집자 역할 AI 채점</span></div>
-    <div><b>7.90 : 6.22</b><span>Sonnet과 Haiku 점수<br />48쌍을 섞어 비교</span></div>
-    <div><b>20배</b><span>두 모델의 값 차이<br />그래서 나눠 씁니다</span></div>
-    <div><b>903개</b><span>통과한 자동 테스트<br />실제 Postgres 엔진 사용</span></div>
+<!-- 다이브 속마음 -->
+<section class="page gray center">
+  <div class="product">다이브 · 속마음과 비밀 일기</div>
+  <h2 class="hl">비밀 일기의 첫 줄은<br />이용자가 한 말입니다.</h2>
+  <p class="lede">여성향 웹소설과 캐릭터 앱에서 인기 있는 관계, 첫 장면을 여는 법, 사람들이 떠나는 이유를 직접 조사해서 캐릭터와 기능에 넣었습니다.</p>
+  <div style="display:flex;gap:9mm;margin-top:8mm;text-align:left;align-items:center">
+    <div style="display:flex;gap:4mm;flex:none"><div class="phone" style="width:47mm"><img src="img/dive-inner-raw.jpg" alt="이스카르의 속마음" /></div><div class="phone" style="width:47mm"><img src="img/dive-secret-raw.jpg" alt="비밀 일기 미리보기" /></div></div>
+    <div style="display:grid;gap:7mm">
+      <div><h3>겉과 속이 다른 사람</h3><p>이스카르는 닿는 것을 다 얼리는데 이용자만 얼지 않습니다. 겉으로는 "싫으면 말고", 속으로는 "어떻게 말해야 안 무섭지"입니다.</p></div>
+      <div><h3>속마음은 무료</h3><p>처음에는 횟수를 쓰게 했다가 모두 풀었습니다. 답과 한 번에 받아서 AI를 더 부르지 않습니다.</p></div>
+    </div>
   </div>
-  <div class="cols c2" style="margin-top:9mm;text-align:left">
-    <div class="tile">
-      <h3>좋아졌는지 섞어서 채점</h3>
-      <p>고치기 전과 뒤의 답을 섞어 어느 쪽인지 모르게 채점했습니다. 많이 줄었지만 처음 정한 합격선에는 못 미쳐서, 통과로 치지 않고 더 고쳤습니다.</p>
-    </div>
-    <div class="tile">
-      <h3>결제는 서버가 다시 확인</h3>
-      <p>서버가 결제사에 다시 물어 상점과 금액이 맞을 때만 지급합니다. 같은 알림이 두 번 와도 한 번만 주고, 환불하면 회수합니다.</p>
-    </div>
+  <div class="cols c2" style="margin-top:9mm;text-align:left;gap:5mm">
+    <div class="tile"><h3>첫 줄은 AI가 짓지 않습니다</h3><p>이야기 결말의 일기를 작은 모델에게 맡겼더니 셋에 하나꼴로 없던 일을 적었습니다. 지금은 이용자의 말 중 옮길 것의 번호만 고릅니다.</p></div>
+    <div class="tile"><h3>권하지 않는 때</h3><p>힘들다고 말한 사람에게는 하루 동안 사라고 하지 않습니다. 관계 단계는 돈으로 올라가지 않습니다.</p></div>
+    <div class="tile"><h3>사기 전에 알리는 것</h3><p>숨겨 둔 비밀은 대화로도 들을 수 있다고 먼저 알려 줍니다. 첫 편은 무료입니다.</p></div>
+    <div class="tile"><h3>아직 모르는 것</h3><p>첫 말부터 결제까지 단계별로 셀 수 있게는 했습니다. 웹 결제 심사를 준비하는 중이라 결제가 늘었다고 말할 숫자는 없습니다.</p></div>
   </div>
   <div class="pn">9</div>
+</section>
+
+<!-- 다이브 채점 -->
+<section class="page center">
+  <div class="product">다이브 · 고치는 방법</div>
+  <h2 class="hl">앨리스가 대사에<br />74점을 줬습니다.</h2>
+  <p class="lede">제 비서 앨리스는 속마음이 자꾸 "~하자", "~할까"로 끝나서 틀이 보인다고 했습니다. 그날 대사를 새로 쓰면서 그런 속마음을 57개에서 23개로 줄였습니다.</p>
+  <div class="spec s3" style="margin-top:11mm">
+    <div><b>41 → 5</b><span>크게 잘못된 답, 첫 12명<br />156개 중, 편집자 역할 AI 채점</span></div>
+    <div><b>65 → 3</b><span>크게 잘못된 답, 나머지 14명<br />322개 중, 네 번 고친 뒤</span></div>
+    <div><b>7.90</b><span>322개의 편집자 평균 점수<br />합격선 8점은 아직 못 넘음</span></div>
+  </div>
+  <div class="cols c2" style="margin-top:12mm;text-align:left;gap:5mm">
+    <div class="tile"><h3>역할을 나눠 채점합니다</h3><p>독자, 편집자, 작가 역할을 맡은 AI들이 따로 봅니다. 고치기 전과 뒤의 답을 섞어서 어느 쪽이 새 답인지 모르게 합니다.</p></div>
+    <div class="tile"><h3>크게 잘못된 답부터 셉니다</h3><p>없던 일을 말하거나, 캐릭터가 무너지거나, 비밀이 새면 점수가 높아도 걸립니다. 합격선은 이런 답이 0개일 때입니다.</p></div>
+    <div class="tile"><h3>열두 번 이어서 봅니다</h3><p>누가 무엇을 하는 사람인지 뒤바뀌는 일은 다섯 번째 말쯤부터 나왔습니다. 답 하나만 봐서는 못 찾는 문제입니다.</p></div>
+    <div class="tile"><h3>밤에도 고칩니다</h3><p>밤에는 검토에서 나온 것을 고치게 해 두고 잡니다. 여섯 번째 검토를 반영한 커밋은 새벽 5시 18분에 올라왔습니다.</p></div>
+  </div>
+  <p style="margin-top:9mm;font-size:8.8pt">심사자가 모두 AI라서 실제 독자의 반응과는 다를 수 있습니다.</p>
+  <div class="pn">10</div>
+</section>
+
+<!-- 다이브 속도와 비용 -->
+<section class="page center">
+  <div class="product">다이브 · 속도와 비용</div>
+  <h2 class="hl">9초 걸리던 첫 글자를<br />1초로 줄였습니다.</h2>
+  <p class="lede">스무 번에 한 번은 첫 글자가 4~9초 뒤에 떴습니다. 생각을 끄면 빨라지지만, 이번에는 제 지시문이 답에 새어 나왔습니다.</p>
+  <div class="shot" style="margin-top:6mm"><img src="../assets/diagrams/prompt.png" alt="" /></div>
+  <div class="cols c2" style="margin-top:8mm;text-align:left;gap:5mm">
+    <div class="tile"><h3>첫 번째 방법은 버렸습니다</h3><p>2.5초를 기다려도 안 오면 끊고 다시 쓰게 했습니다. 끊은 답의 비용까지 내야 하는 방법이라, 다섯 시간 뒤 원인을 고치고 지웠습니다.</p></div>
+    <div class="tile"><h3>지시의 자리를 옮겼습니다</h3><p>대화 끝에 따로 붙이던 지시를 이용자의 말과 한 묶음으로 보냈습니다. 말 뒤에 붙여야 앞부분을 캐시로 읽고, 그 값은 10분의 1입니다.</p></div>
+    <div class="tile"><h3>모델을 나눠 씁니다</h3><p>48쌍을 섞어 채점하니 Sonnet 7.90점, Haiku 6.22점이었고 값은 20배 차이였습니다. 보통 대화는 Haiku, 긴 답장과 비밀 일기는 Sonnet이 씁니다.</p></div>
+    <div class="tile"><h3>덜 중요한 것부터 닫습니다</h3><p>예산이 차면 답 다시 받기부터 멈춥니다. 낮에 몇 명이 몰아 써도 저녁에 처음 온 사람은 첫 대화를 할 수 있습니다.</p></div>
+  </div>
+  <div class="pn">11</div>
 </section>
 
 <!-- 앨리스 -->
@@ -274,7 +310,7 @@ COMMIT;</pre>
       <p>Python 표준 라이브러리만으로 만들었습니다. 따로 설치할 것이 적어 컴퓨터를 바꿔도 금방 옮깁니다. 개인 대화가 있어 저장소는 공개하지 않습니다.</p>
     </div>
   </div>
-  <div class="pn">10</div>
+  <div class="pn">12</div>
 </section>
 
 <!-- 8-1. AI 에이전트 운영(AX) -->
@@ -308,7 +344,7 @@ COMMIT;</pre>
       <p>에이전트 동시 빌드로 맥이 꺼진 원인(node 19개, 약 32GB)을 커널 패닉 로그로 찾아 힙 제한과 메모리 감시, 무거운 작업은 하나씩이라는 규칙으로 막았습니다.</p>
     </div>
   </div>
-  <div class="pn">11</div>
+  <div class="pn">13</div>
 </section>
 
 <!-- 9. Cue -->
@@ -344,7 +380,7 @@ COMMIT;</pre>
       <p>번역가가 구글 시트를 채우면 GitHub Actions가 한국어, 영어, 일본어 파일을 만들어 올립니다. 번역 키 950여 개를 이 방식으로 옮겼습니다.</p>
     </div>
   </div>
-  <div class="pn">12</div>
+  <div class="pn">14</div>
 </section>
 
 <!-- 10. 플링 -->
@@ -355,7 +391,7 @@ COMMIT;</pre>
   <div class="links"><a href="https://app.plingcast.com" style="color:#2997ff">app.plingcast.com</a><a href="https://github.com/vercel/next.js/issues/49844" style="color:#2997ff">Next.js 이슈 #49844</a></div>
   <div class="shot" style="margin-top:10mm"><img src="img/pling-web.png" alt="플링" /></div>
   <p style="color:#a1a1a6;margin:8mm auto 0;max-width:130mm">작업하다 Next.js 자체 버그를 만나 재현 코드와 함께 이슈로 올렸고, 다음 버전에서 고쳐졌습니다.</p>
-  <div class="pn" style="color:#6e6e73">13</div>
+  <div class="pn" style="color:#6e6e73">15</div>
 </section>
 
 <!-- 11. 핀포인트 -->
@@ -375,7 +411,7 @@ COMMIT;</pre>
     <h3>쌓인 고객 문의를 읽어 주는 기능과 구조 정리</h3>
     <p>고객 문의 최대 500건을 OpenAI API로 분류해 PDF 리포트로 뽑게 했고, 페이지마다 흩어진 모달 통합(Recoil)과 TanStack Query 단계적 도입으로 중복 API 호출을 없앴습니다.</p>
   </div>
-  <div class="pn">14</div>
+  <div class="pn">16</div>
 </section>
 
 <!-- 13. 경력 요약 -->
@@ -402,7 +438,7 @@ COMMIT;</pre>
   <p style="margin-top:12mm;font-size:12pt;color:var(--text)">같이 일하고 싶으시면 연락 주세요.</p>
   <p style="margin-top:2mm;font-size:11pt"><a href="mailto:ytw418@naver.com">ytw418@naver.com</a></p>
   <p style="margin-top:4mm"><a href="https://blog.naver.com/bredy_team">브리디 네이버 블로그</a> &nbsp;&nbsp; <a href="https://blog.naver.com/PostList.naver?blogId=bredy_team&amp;categoryNo=24">브리디 개발일지</a> &nbsp;&nbsp; <a href="https://blog.naver.com/PostList.naver?blogId=bredy_team&amp;categoryNo=37">다이브 개발일지</a></p>
-  <div class="pn">15</div>
+  <div class="pn">17</div>
 </section>
 
 </body>
