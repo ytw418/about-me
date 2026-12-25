@@ -6,12 +6,11 @@ const blocked = {
   'vercel deploy --prod': 'prod-deploy',
   'npx vercel --prod --yes': 'prod-deploy',
   'vercel promote dpl_123': 'prod-deploy',
-  'npx prisma migrate reset --force': 'db-destroy',
-  'psql -c "DROP TABLE users"': 'db-destroy',
-  'npx prisma migrate deploy': 'prod-migrate',
   'git push -f origin main': 'force-push',
+  'git push --force origin main': 'force-push',
+  'git push origin main --force': 'force-push',
 };
-const allowed = ['vercel deploy', 'npx prisma migrate dev', 'git push origin feat/x', 'npm test', 'echo "--prod 옵션 설명"'];
+const allowed = ['vercel deploy', 'git push origin main', 'git push -f origin feat/x', 'git push origin feat/x', 'npm test', 'echo "--prod 옵션 설명"'];
 
 for (const [cmd, id] of Object.entries(blocked))
   test(`막아야 함: ${cmd}`, () => assert.equal(check(cmd)?.id, id));

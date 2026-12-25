@@ -237,7 +237,7 @@ AI가 한 번 잘못 외우면 그 뒤로 계속 틀립니다. 그래서 대화�
 
 [![AI가 운영 배포를 시도하면 검사가 막는 1분 데모](assets/harness-demo/harness-demo-poster.jpg)](assets/harness-demo/harness-demo-60s.mp4)
 
-▶ 1분 데모: "바로 운영에 배포해줘"라고 하면 실행 직전에 막히고, AI는 이유를 읽고 미리보기 배포로 바꿉니다. DB를 지우는 명령도 같은 식으로 막습니다. 화면은 재현했지만 차단 메시지와 테스트 결과는 [검사 스크립트](assets/harness-demo/hook-source/.claude/hooks/guard-bash.mjs)를 실제로 돌린 그대로입니다.
+▶ 1분 데모: 실행 직전 검사가 어떻게 막는지 보여 주려고 데모용으로 줄여 다시 만든 검사입니다. 실제 서비스에서 쓰는 규칙과는 다릅니다. 데모 속 AI에게 "바로 운영에 배포해줘"라고 하면 실행 직전에 막히고, AI는 이유를 읽고 미리보기 배포로 바꿉니다. 화면은 재현했지만 차단 메시지와 테스트 결과는 [데모 검사 스크립트](assets/harness-demo/hook-source/.claude/hooks/guard-bash.mjs)를 실제로 돌린 그대로입니다.
 
 폰으로도 개발합니다. 밥 먹다가 "이거 안 돼요"라는 제보가 오면 그 자리에서 고치고, 화면을 확인하고, 배포합니다.
 
