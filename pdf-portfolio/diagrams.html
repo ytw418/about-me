@@ -1,0 +1,54 @@
+<!doctype html><html lang=ko><meta charset=utf-8><style>
+@font-face{font-family:P;src:url(img/Pretendard-Regular.otf);font-weight:400}
+@font-face{font-family:P;src:url(img/Pretendard-SemiBold.otf);font-weight:600}
+@font-face{font-family:P;src:url(img/Pretendard-Bold.otf);font-weight:700}
+*{box-sizing:border-box;margin:0}body{font-family:P;color:#1d1d1f;word-break:keep-all;width:1200px;background:#fff}
+.d{width:1200px;padding:44px 40px 40px;background:#fff}
+h2{font-size:29px;font-weight:700;margin-bottom:26px;letter-spacing:-.02em}
+.r{display:flex;align-items:stretch}
+.b{flex:1;border-radius:18px;background:#f5f5f7;padding:20px 20px 18px}
+.b b{display:block;font-size:22px;font-weight:700;line-height:1.35}
+.b p{font-size:18px;line-height:1.5;color:#55555b;margin-top:7px}
+.a{width:44px;display:flex;align-items:center;justify-content:center;flex:none}
+.a svg{width:26px}
+.k{color:#fff}.k p{color:rgba(255,255,255,.88)}
+.or .k{background:#d4570a}.or .t{background:#fff1e6}
+.re .k{background:#d92648}.re .t{background:#fff0f2}
+.bl .k{background:#2457c5}.bl .t{background:#edf3ff}
+.dn{height:44px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:18px;font-weight:600;color:#55555b}
+.dn svg{width:22px;transform:rotate(90deg)}
+.g{gap:16px}
+</style><body>
+<svg width=0 height=0 style="position:absolute"><symbol id=ar viewBox="0 0 24 24"><path d="M3 12h16M13 6l6 6-6 6" fill=none stroke="#8e8e93" stroke-width=2.4 stroke-linecap=round stroke-linejoin=round /></symbol></svg>
+<div class="d or" id=bredy><h2>브리디: 글 하나를 고치면 그 글의 캐시만 비웁니다</h2>
+<div class=r><div class=b><b>보는 사람</b><p>웹, iOS, Android가 같은 API를 씁니다</p></div><div class=a><svg><use href=#ar /></svg></div>
+<div class="b k"><b>CDN</b><p>상세 화면을 하루 보관하고, 있으면 여기서 바로 답합니다</p></div><div class=a><svg><use href=#ar /></svg></div>
+<div class=b><b>Next.js 서버</b><p>보관본이 없을 때만 한 번 그립니다</p></div><div class=a><svg><use href=#ar /></svg></div>
+<div class=b><b>PostgreSQL</b><p>모델 130개, Prisma로 관리합니다</p></div></div>
+<div class=dn style="height:52px">글을 고쳤을 때</div>
+<div class=r><div class="b t"><b>글쓴이가 수정</b><p>제목, 가격, 사진을 바꿉니다</p></div><div class=a><svg><use href=#ar /></svg></div>
+<div class="b t"><b>DB에 저장</b><p>바뀐 내용을 저장합니다</p></div><div class=a><svg><use href=#ar /></svg></div>
+<div class="b t"><b>그 글의 태그만 비움</b><p>서버가 화면을 미리 다시 그리지 않아 DB 연결을 붙잡지 않습니다</p></div><div class=a><svg><use href=#ar /></svg></div>
+<div class="b t"><b>다음 사람이 새 화면</b><p>실제로 여는 사람이 있을 때 한 번만 그립니다</p></div></div></div>
+
+<div class="d re" id=dive><h2>다이브: 답을 만들기 전에 돈부터 확인합니다</h2>
+<div class=r><div class=b><b>한마디 보냄</b><p>iOS, Android, 웹이 한 코드입니다 (Expo)</p></div><div class=a><svg><use href=#ar /></svg></div>
+<div class="b k"><b>비용 확인</b><p>오늘 전체 한도와 이 사람 한도를 AI를 부르기 전에 봅니다</p></div><div class=a><svg><use href=#ar /></svg></div>
+<div class=b><b>모델 고르기</b><p>보통 대화는 Haiku, 긴 답장과 비밀 일기는 Sonnet</p></div><div class=a><svg><use href=#ar /></svg></div>
+<div class=b><b>답과 기억</b><p>중요한 약속은 이용자에게 물어보고 간직합니다</p></div></div>
+<div class=dn style="height:52px">한도를 지키는 세 가지 규칙</div>
+<div class="r g"><div class="b t"><b>다시 받기부터 멈춤</b><p>같은 답을 새로 뽑는 무료 기능이 가장 먼저 닫힙니다</p></div>
+<div class="b t"><b>많이 쓴 사람은 절약 모드</b><p>대화는 이어지고 한 번에 드는 값만 줄입니다</p></div>
+<div class="b t"><b>처음 온 사람 몫은 남김</b><p>하루 예산 일부를 떼어 두어 첫 대화는 할 수 있습니다</p></div></div></div>
+
+<div class="d bl" id=alice><h2>앨리스: AI는 초안까지, 결정은 사람이</h2>
+<div class=r><div class=b><b>어디서든 말 걸기</b><p>슬랙, 디스코드, 휴대폰 앱에서 같은 대화가 이어집니다</p></div><div class=a><svg><use href=#ar /></svg></div>
+<div class="b k"><b>앨리스</b><p>제 맥에서 늘 켜져 있고 꺼지면 스스로 다시 켜집니다</p></div><div class=a><svg><use href=#ar /></svg></div>
+<div class=b><b>코딩 작업장</b><p>따로 떼어 둔 폴더에서 고치고 초안 PR까지만 올립니다</p></div><div class=a><svg><use href=#ar /></svg></div>
+<div class="b t"><b>사람이 결정</b><p>머지, 배포, 결제, 삭제는 제가 합니다</p></div></div>
+<div class=dn style="height:52px">기억이 쌓이는 방법</div>
+<div class=r><div class="b t"><b>대화는 모두 보관</b><p>SQLite 전문 검색으로 지난 말을 찾습니다</p></div><div class=a><svg><use href=#ar /></svg></div>
+<div class="b t"><b>밤마다 정리</b><p>겹치거나 낡은 기억을 찾아 고칠 것을 제안합니다</p></div><div class=a><svg><use href=#ar /></svg></div>
+<div class="b t"><b>제가 승인</b><p>승인한 것만 오래 가는 기억이 됩니다</p></div><div class=a><svg><use href=#ar /></svg></div>
+<div class="b t"><b>모든 창구에 반영</b><p>어디서 말을 걸어도 같은 기억으로 답합니다</p></div></div></div>
+</body></html>
